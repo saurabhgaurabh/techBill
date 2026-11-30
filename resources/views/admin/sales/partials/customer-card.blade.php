@@ -160,13 +160,14 @@
 {{-- invoice card end --}}
 
 {{-- item card --}}
-<div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
+<div   x-data="salesItems()" class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
     <div class="card-header border-0 py-3 d-flex justify-content-between align-items-center" >
         <h4 class="mb-0 fw-bold">
             <i class="bi bi-box-seam text-warning me-2"></i>
             Item Details
         </h4>
         <button 
+              @click="addRow()"
             type="button"
             class="btn btn-sm rounded-3 text-white"
             style="background:#eb5a25;">
@@ -191,69 +192,45 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>
-                            {{-- <input 
-                            type="text"
-                            class="form-control rounded-3"
-                            placeholder="Item Name"> --}}
-                             {{-- <div class="col-md-3 mb-3"> --}}
-                                <select class="form-select rounded-3" name="item_name" required>
-                                    <option>Select Item</option>
-                                    @foreach($getItem ?? [] as $item)
-                                        <option value="{{ $item->item_id }}">
-                                            {{ $item->item_name }}
-                                        </option>
+                    <template x-for="(item,index) in items" :key="index">
+                        <tr>
+                            <td>
+                                <select class="form-select rounded-3" x-model="item.item_id">
+                                    <option value="">Select Item</option>
+                                    @foreach($getItem ?? [] as $product)
+                                    <option value="{{ $product->item_id }}">
+                                        {{ $product->item_name }}
+                                    </option>
                                     @endforeach
                                 </select>
-                            {{-- </div> --}}
-                        </td>
-                        <td>
-                            <input 
-                            type="text"
-                            class="form-control rounded-3"
-                            placeholder="HSN">
-                        </td>
-                        <td>
-                            <input 
-                            type="number"
-                            class="form-control rounded-3"
-                            name="qty"
-                            placeholder="Qty">
-                        </td>
-                        <td>
-                            <input 
-                            type="number"
-                            class="form-control rounded-3"
-                            placeholder="MRP">
-                        </td>
-                        <td>
-                            <input 
-                            type="number"
-                            class="form-control rounded-3"
-                            placeholder="Old MRP">
-                        </td>
-                        <td>
-                            <input 
-                            type="number" name="rate"
-                            class="form-control rounded-3"
-                            placeholder="Rate">
-                        </td>
-                        <td>
-                            <input 
-                            type="number" name="gst_rate"
-                            class="form-control rounded-3"
-                            placeholder="%">
-                        </td>
-                        <td>
-                            <input 
-                            type="number" name="amount"
-                            class="form-control rounded-3"
-                            
-                           >
-                        </td>
-                        <td><button class="btn btn-sm btn-danger rounded-3"><i class="bi bi-trash"></i></button></td>
-                    </tr>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn">
+                                </td>
+                                <td>
+                                    <input type="number" class="form-control rounded-3" x-model="item.qty">
+                                </td>
+                                <td>
+                                  <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp">
+                                </td>
+                                <td>
+                                    <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp">
+                                </td>
+                                <td>
+                                   <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate">
+                                </td>
+                                <td>
+                                  <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst">
+                                </td>
+                                <td>
+                                  <input type="number" class="form-control rounded-3" x-model="item.amount">
+                                </td>
+                                <td>
+                                   <button type="button" @click="removeRow(index)" class="btn btn-sm btn-danger rounded-3"> <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </template>
                 </tbody>
             </table>
         </div>
@@ -349,3 +326,40 @@
     </div>
 </div>
 </form>
+
+
+<script>
+function salesItems(){
+    return {
+        items:[
+            {
+                item_id:'',
+                hsn:'',
+                qty:1,
+                new_mrp:'',
+                old_mrp:'',
+                rate:'',
+                gst:'',
+                amount:''
+            }
+        ],
+        addRow(){
+            this.items.push({
+                item_id:'',
+                hsn:'',
+                qty:1,
+                new_mrp:'',
+                old_mrp:'',
+                rate:'',
+                gst:'',
+                amount:''
+            });
+        },
+        removeRow(index){
+            if(this.items.length > 1){
+                this.items.splice(index,1);
+            }
+        }
+    }
+}
+</script>
