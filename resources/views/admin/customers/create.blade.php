@@ -7,9 +7,7 @@
         <div class="page-header d-print-none mb-3">
             <div class="row align-items-center">
                 <div class="col">
-                    {{-- <h2 class="page-title">
-                        Create Vendor
-                    </h2> --}}
+                  
                 </div>
                 <div class="col-auto">
                     <a href="{{ route('customers.index') }}" class="btn btn-orange">
@@ -20,21 +18,18 @@
         </div>
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">
-                Create Customer
-            </h3>
-            <div class="ms-auto">
-                    
-                <label class="form-check form-switch">
-                    <input class="form-check-input"                      
-                     <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#without-gst-modal-report">
-                    </a>
-                    <span class="form-check-label"> Without GSTIN </span>
-                </label>
+                <h3 class="card-title">
+                    Create Customer
+                </h3>
+                {{-- <div class="ms-auto">                    
+                    <label class="form-check form-switch">
+                        <input class="form-check-input"                      
+                        <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#without-gst-modal-report">
+                        </a>
+                        <span class="form-check-label"> Without GSTIN </span>
+                    </label>
+                </div> --}}
             </div>
-</div>
-
-
             <form action="{{ route('customers.store') }}" method="POST">
                 @csrf
                 <div class="card-body">
@@ -116,7 +111,7 @@
     </div>
 </div>
 
-<div class="modal modal-blur fade" id="without-gst-modal-report" tabindex="-1" role="dialog" aria-hidden="true">
+{{-- <div class="modal modal-blur fade" id="without-gst-modal-report" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <form action="{{ route('withoutgstcustomer.store') }}" method="POST">
@@ -152,7 +147,7 @@
             </form>
         </div>
     </div>
-</div>
+</div> --}}
 {{-- <livewire:customer-create /> --}}
 
 @endsection
