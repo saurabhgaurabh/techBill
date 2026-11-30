@@ -12,11 +12,23 @@ class SalesController extends Controller
     private function validation(Request $request)
     {
         return $request->validate([
-            'invoice_no' => 'required|string|max:50',
+            'invoice_no' => 'nullable|string|max:50',
             'series_type' => 'required|string|max:100',
             'item_name' => 'required|string|max:50',
             'customer_id' => 'required|numeric|max:50',
-            'invoice_date' => 'required|date',
+            'city' => 'nullable|string|min:2',
+            'state' => 'nullable|string|min:2',
+            'state' => 'nullable|string|min:2',
+            'mobile' => 'nullable|numeric|max:15',           
+            'hns_sac' => 'nullable|string|min:2',
+            'gst_uin' => 'nullable|alphanumeric|min:2',
+            'new_mrp' => 'nullable|numeric|min:1',
+            'old_mrp' => 'nullable|numeric|min:1',
+            'qty' => 'required|numeric',
+            'rate' => 'required|numeric',
+            'gst_rate' => 'nullable|numeric',
+            'amount' => 'required| numeric',
+            'invoice_date' => 'nullable|date',
             'due_date' => 'nullable|date',
             'place_of_supply' => 'nullable|string|max:100',
             'supply_type' => 'nullable|string|max:100',
@@ -28,11 +40,7 @@ class SalesController extends Controller
             'cgst_amount' => 'nullable|numeric',
             'sgst_amount' => 'nullable|numeric',
             'igst_amount' => 'nullable|numeric',
-            'cess_amount' => 'nullable|numeric',
-            'qty' => 'required|numeric',
-            'rate' => 'required|numeric',
-            'gst_rate' => 'nullable|numeric',
-            'amount' => 'required| numeric',
+            'cess_amount' => 'nullable|numeric',          
             'round_off' => 'nullable|numeric',
             'grand_total' => 'nullable|numeric',
             'remarks' => 'nullable|string|max:500',
@@ -43,13 +51,14 @@ class SalesController extends Controller
 
    public function index()
     {
-    $salesdata = SalesModel::with('customer')
-                    // ->latest() to get the latest data
-                    ->orderBy('sale_id', 'asc')  // to get the data by asc order
-                    ->get();
-    return view('admin.sales.index', compact('salesdata'));
+        $salesdata = SalesModel::with('customer')
+                        // ->latest() to get the latest data
+                        ->orderBy('sale_id', 'asc')  // to get the data by asc order
+                        // ->get();
+                        ->paginate(10);
+        return view('admin.sales.index', compact('salesdata'));
     }
-     public function create()
+     public function create()  
     {
         $customers = Customers::orderBy('name', 'asc')->get();
         $getItem = Item::orderBy('item_name','asc')->get();

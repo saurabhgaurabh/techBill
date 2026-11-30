@@ -1,3 +1,5 @@
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
 <form action="{{ route('sales.store') }}" method="POST">
     @csrf
 
@@ -18,7 +20,6 @@
                 </h2>
             </div>
             <div>
-                <button class="btn btn-outline-secondary">Discart</button>
                 <button class="btn text-white" style="background:#eb5a25;" type="submit">Save Invoice</button>
             </div>
         </div>
@@ -26,7 +27,7 @@
 
 {{-- customer card start --}}
 <div class="card shadow-sm border-0 rounded-4 mb-4" >
-    <div class="card-header border-0 py-3" >
+    <div class="card-header border-0 py-3" style="background: var(--cardbg)">
         <h4 class="mb-0 fw-bold text-dark">
             <i class="bi bi-person-circle text-warning me-2"></i>
             Customer Details

@@ -116,7 +116,7 @@
                     </table>
                 </div>
                 <div class="card-footer text-muted small">
-                    {{-- {{ $item->withQueryString()->links() }} --}}
+                      {{ $salesdata->links() }}
                 </div>
             </div>
         </div>
