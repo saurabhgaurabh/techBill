@@ -124,11 +124,10 @@
                                     </tr>
                                 @endforelse
                             </tbody>
-
                     </table>
                 </div>
-                <div class="card-footer text-muted small">
-                    {{-- {{ $item->withQueryString()->links() }} --}}
+                 <div class="card-footer text-muted small">
+                    {{ $customers->withQueryString()->links() }}
                 </div>
             </div>
         </div>

@@ -5,14 +5,6 @@
     <div class="container-xl bg-white p-2 ">
         <div class="invoice-wrapper rounded-3 p-2">        
             @include('admin.sales.partials.customer-card')
-            <div class="row">
-                <div class="col-lg-8">
-                    @include('admin.sales.partials.remarks-card')
-                </div>
-                <div class="col-lg-4">
-                    @include('admin.sales.partials.summary-card')
-                </div>
-            </div>
         </div>
     </div>
 </div>
