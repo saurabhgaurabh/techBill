@@ -86,7 +86,6 @@
                                     <th>Pin Code</th>
                                     <th>Notes</th>
                                     <th>Status</th>
-                                    <th class="sticky-action">Actions</th>
                             </tr>
                         </thead>
                          <tbody class="table-tbody" id="vendorTable">
@@ -116,7 +115,6 @@
                                                 <span class="text-secondary">Unknown</span>
                                                 @endif
                                             </td>                                            
-                                            <td><a href="#" class="text-primary">Edit</a></td>
                                         </tr>
                                 @empty
                                     <tr>
