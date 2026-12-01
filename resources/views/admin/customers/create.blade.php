@@ -1,153 +1,76 @@
- @extends('admin.layouts.app')
-@section('title','Create Vendor')
+@extends('admin.layouts.app')
+@section('title','Create Customers')
 @section('content')
-
-<div class="page-body">
-    <div class="container-xl">
-        <div class="page-header d-print-none mb-3">
-            <div class="row align-items-center">
-                <div class="col">
-                  
-                </div>
-                <div class="col-auto">
-                    <a href="{{ route('customers.index') }}" class="btn btn-orange">
-                        Back
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="card">
-          <div class="card-header">
-                <h3 class="card-title">
-                    Create Customer
-                </h3>
-                {{-- <div class="ms-auto">                    
-                    <label class="form-check form-switch">
-                        <input class="form-check-input"                      
-                        <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#without-gst-modal-report">
-                        </a>
-                        <span class="form-check-label"> Without GSTIN </span>
-                    </label>
-                </div> --}}
-            </div>
-            <form action="{{ route('customers.store') }}" method="POST">
+<div class="page-body">    
+    <div class="container-xl bg-white p-2 ">
+        <div class="invoice-wrapper rounded-3 p-2">        
+           <form action="{{ route('customers.store') }}" method="POST">
                 @csrf
-                <div class="card-body">
-                     <div class="row">   
-                        <h2 class="card-title">Basic Information</h2>
-                        <div class="row">        
-                            <div class="col-md-3 mb-2">
-                                <label class="form-label">Name*</label>
-                                <input type="text" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" name="name" placeholder="Your Name">
-                                    @error('name') <span class="text-danger"> {{$message}} </span>  @enderror
-                            </div>
-                            <div class="col-md-3 mb-2">
-                                <label class="form-label">Company Name</label>
-                                <input type="text" class="form-control" @error('company_name') is-invalid @enderror" value="{{old('company_name')}}" name="company_name" placeholder="Your Company Name">
-                                @error('company_name') <span class="text-danger">{{$message}}</span> @enderror
-                            </div>
-                            <div class="col-lg-3 mb-2">
-                                <label class="form-label">Mobile*</label>    
-                                <input type="number" class="form-control @error('mobile') is-invalid @enderror" name="mobile" placeholder="Your Mobile">
-                                @error('mobile') <span class="text-danger">{{$message}}</span> @enderror
-                            </div>
-                            <div class="col-lg-3 mb-2">
-                                <label class="form-label">E-Mail</label>    
-                                <input type="email" class="form-control" name="email" placeholder="Your Customer E-Mail">
-                            </div>
+                <div class="card p-2 mb-2" style="background: var(--cardbg)">
+                    <div class="d-flex justify-content-between align-items-center mt-2 pb-1">                
+                        <div class="d-flex align-items-center">
+                            <a href="{{ route('sales.index') }}"
+                            class="btn btn-icon btn-ghost-secondary me-2"
+                            aria-label="Back to Vendors"
+                            title="Back to Vendors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M15 6l-6 6l6 6" />
+                                </svg>
+                            </a>                
+                            <h2 class="fw-bold mb-1">
+                                Create New Customer
+                            </h2>
                         </div>
-                    </div></br>
-                    <div class="row">
-                        <h2 class="card-title">GST/Tax/Identity</h2>
-                        <div class="col-lg-3 mb-2">
-                            <label class="form-label">GSTIN</label>    
-                            <input type="text" class="form-control name="gstin" placeholder="Your Customer GSTIN Number">
+                        <div>
+                            <button class="btn text-white rounded-3" style="background:#eb5a25;" type="submit">Save</button>
                         </div>
-                        <div class=" col-lg-3 mb-2">
-                            <label class="form-label">Pan</label>    
-                            <input type="text" class="form-control" name="pan" placeholder="Your Permanent Account Number">
-                        </div>
-                    </div></br>
-                    <div class="row">
-                        <h2 class="card-title">Address Information</h2>
-                        <div class="col-lg-3 mb-2">
-                            <label class="form-label">Address Line1</label>    
-                            <input type="longtext" class="form-control" name="address_line1" placeholder="Your AddressLine1">
-                        </div>
-                        <div class="col-lg-3 mb-2">
-                            <label class="form-label">Address Line2</label>    
-                            <input type="longtext" class="form-control" name="address_line2" placeholder="Your AddressLine2">
-                        </div>
-                        <div class="col-lg-2 mb-2">
-                            <label class="form-label">City</label>    
-                            <input type="text" class="form-control" name="city" placeholder="Your City">
-                        </div>
-                        <div class="col-lg-2 mb-2">
-                            <label class="form-label">State</label>    
-                            <input type="text" class="form-control" name="state" placeholder="Your State">
-                        </div>
-                        <div class="col-lg-2 mb-2">
-                            <label class="form-label">Pin Code</label>    
-                            <input type="number" class="form-control" name="pincode" placeholder="Your Pin Code">
-                        </div>
-                        <div class="col-lg-6 mb-2">
-                            <label class="form-label">Notes</label>    
-                            <input type="longtext" class="form-control" name="notes" placeholder="Your Notes ">
-                        </div>
-                    </div>  
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-orange ms-auto">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
-                            Create Customer
-                        </button>
                     </div>
                 </div>
-            </form>     
-        </div>
-    </div>
-</div>
-
-{{-- <div class="modal modal-blur fade" id="without-gst-modal-report" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <form action="{{ route('withoutgstcustomer.store') }}" method="POST">
-            @csrf
-            <div class="modal-header">
-                <h5 class="modal-title">Create Unregister Customer </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row">        
-                    <div class="col-md-6 mb-2">
-                        <label class="form-label">Name*</label>
-                        <input type="text" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" name="name" placeholder="Your Name">
-                            @error('name') <span class="text-danger"> {{ $message }} </span>  @enderror
-                    </div>                           
-                    <div class="col-lg-6 mb-2">
-                        <label class="form-label">Mobile*</label>    
-                        <input type="number" class="form-control @error('mobile')vis-invalid @enderror" maxlength="10" name="mobile" placeholder="Your Mobile">
-                        @error('mobile') <span class="text-danger">{{$message}}</span> @enderror
+                <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
+                    <div class="card-header border-0 py-3">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-person-vcard fs-3 text-warning me-2"></i>
+                            <div>
+                                <h4 class="mb-0 fw-bold">Basic Information</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Customer Name <span class="text-danger">*</span></label>
+                                <input type="text" name="name" class="form-control rounded-3" placeholder="Enter customer name" required>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Company Name</label>
+                                <input type="text" name="company_name" class="form-control rounded-3"  placeholder="Enter company name">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Mobile Number</label>
+                                <input type="number" name="mobile" class="form-control rounded-3 maxlength="10" placeholder="9876543210">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Email</label>
+                                <input type="text" name="email" class="form-control rounded-3" placeholder="customer@email.com">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold"> GSTIN</label>
+                               <input type="text" name="gstin" class="form-control rounded-3 text-uppercase" placeholder="22AAAAA0000A1Z5">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">PAN Number</label>
+                                <input type="text" name="pan" class="form-control text-uppercase" placeholder="ABCDE1234F">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">TAN Number</label>
+                                <input type="text" name="tan" class="form-control text-uppercase" placeholder="ABCD12345E">
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-link link-secondary" data-bs-dismiss="modal">
-                    Cancel
-                </button>
-                <button type="submit" class="btn btn-orange ms-auto">
-                    <!-- Download SVG icon from http://tabler-icons.io/i/plus -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
-                    Create Customer
-                </button>
-            </div>
             </form>
         </div>
     </div>
-</div> --}}
-{{-- <livewire:customer-create /> --}}
-
+</div>
 @endsection
-
-
-
-

@@ -221,8 +221,7 @@
                                                 <input type="number" class="form-control rounded-3" x-model="item.amount">
                                                 </td>
                                                 <td>
-                                                <button type="button" @click="removeRow(index)" class="btn btn-sm btn-danger rounded-3"> <i class="bi bi-trash"></i>
-                                                </button>
+                                                <button type="button" @click="removeRow(index)" class="btn btn-md btn-danger rounded-3"> <i class="bi bi-trash"></i></button>
                                             </td>
                                         </tr>
                                     </template>
