@@ -37,32 +37,32 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-3 mb-3">
+                        <div class="row g-5">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Customer Name <span class="text-danger">*</span></label>
                                 <input type="text" name="name" class="form-control rounded-3" placeholder="Enter customer name" required>
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Company Name</label>
                                 <input type="text" name="company_name" class="form-control rounded-3"  placeholder="Enter company name">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Mobile Number</label>
                                 <input type="number" name="mobile" class="form-control rounded-3 maxlength="10" placeholder="9876543210">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Email</label>
                                 <input type="text" name="email" class="form-control rounded-3" placeholder="customer@email.com">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> GSTIN</label>
                                <input type="text" name="gstin" class="form-control rounded-3 text-uppercase" placeholder="22AAAAA0000A1Z5">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">PAN Number</label>
                                 <input type="text" name="pan" class="form-control text-uppercase" placeholder="ABCDE1234F">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">TAN Number</label>
                                 <input type="text" name="tan" class="form-control text-uppercase" placeholder="ABCD12345E">
                             </div>
@@ -80,35 +80,41 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-3 mb-3">
+                        <div class="row g-5">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Address Line 1 <span class="text-danger">*</span></label>
                                 <input type="longtext" name="address_line1" class="form-control rounded-3" placeholder="House No., Building, Street">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Address Line 2 <span class="text-danger">*</span></label>
                                 <input type="longtext" name="address_line2" class="form-control rounded-3"  placeholder="Area, Landmark">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Country</label>
                                 <select name="country" class="form-select">
                                     <option value="India">India</option>
                                 </select>
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">State</label>
                                 <input type="text" name="state" class="form-control rounded-3"  placeholder="State">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">City</label>
                                 <input type="text" name="city" class="form-control rounded-3"  placeholder="City">
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Pincode</label>
                                 <input type="text" name="pincode" class="form-control rounded-3 maxlength="6" placeholder="244001">
                             </div>
                         </div>
                     </div>                    
+                </div>
+               <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-3">Cancel</button>
+                    <button type="submit" class="btn rounded-3 text-white px-4" style="background:#eb5a25;">
+                        Save
+                    </button>
                 </div>
             </form>
         </div>

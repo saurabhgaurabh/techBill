@@ -77,7 +77,7 @@
                                     <th class="text-dark">Company Name</th>
                                     <th class="text-dark">Mobile</th>
                                     <th class="text-dark">E-mail</th>
-                                    <th class="text-dark">Gst </th>
+                                    <th class="text-dark">Gst </th> 
                                     <th class="text-dark">Pan</th>
                                     <th class="text-dark">Address One</th>
                                     <th class="text-dark">Address Two</th>

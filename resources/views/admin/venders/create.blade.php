@@ -34,22 +34,22 @@
                     <div class="row">   
                         <h2 class="card-title">Basic Information</h2>
                         <div class="row">        
-                            <div class="col-md-3 mb-2">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label">Name*</label>
                                 <input type="text" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" name="name" placeholder="Your Name">
                                     @error('name') <span class="text-danger"> {{ $message }} </span>  @enderror
                             </div>
-                            <div class="col-md-3 mb-2">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label">Company Name*</label>
                                 <input type="text" class="form-control @error('company_name') is-invalid @enderror" value="{{old('company_name')}}" name="company_name" placeholder="Your Company Name">
                                 @error('company_name') <span class="text-danger">{{$message}}</span>@enderror
                             </div>
-                            <div class="col-lg-3 mb-2">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label">Mobile*</label>    
                                 <input type="number" class="form-control @error('mobile') is-invalid @enderror" value="{{old('mobile')}}" maxlength="10" name="mobile" placeholder="Your Mobile">
                                 @error('mobile') <span class="text-danger">{{$message}}</span> @enderror
                             </div>
-                            <div class="col-lg-3 mb-2">
+                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label">E-Mail</label>    
                                 <input type="email" class="form-control @error('email') is-invalid @enderror" value="{{old('email')}}" name="email" placeholder="Your Customer E-Mail">
                                 @error('email') <span class="text-danger">{{$message}}</span> @enderror
@@ -58,46 +58,42 @@
                     </div></br>
                     <div class="row">
                         <h2 class="card-title">GST/Tax/Identity</h2>
-                        <div class="col-lg-3 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">GSTIN*</label>    
                             <input type="text" class="form-control @error('gstin') is-invalid @enderror" value="{{old('gstin')}}" name="gstin" placeholder="Your Customer GSTIN Number">
                            @error('gstin') <span class="text-danger">{{$message}}</span> @enderror
                         </div>
-                        <div class=" col-lg-3 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">Pan*</label>    
                             <input type="text" class="form-control @error('pan') is-invalid @enderror" value="{{old('pan')}}" name="pan" placeholder="Your Permanent Account Number">
                              @error('pan') <span class="text-danger">{{$message}}</span> @enderror
                         </div>
-                        <div class=" col-lg-3 mb-2">
-                            <label class="form-label">Document ID</label>    
-                            <input type="file" class="form-control" name="document_id" placeholder="Your Document ID">
-                        </div>
                     </div></br>
-                    <div class="row">
+                    <div class="row ">
                         <h2 class="card-title">Address Information</h2>
-                        <div class="col-lg-3 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">Address Line1*</label>    
                             <input type="longtext" class="form-control @error('address_line1') is-invalid @enderror" value="{{old('address_line1')}}" name="address_line1" placeholder="Your AddressLine1">
                              @error('address_line1') <span class="text-danger">{{$message}}</span> @enderror
                         </div>
-                        <div class="col-lg-3 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">Address Line2</label>    
                             <input type="longtext" class="form-control" name="address_line2" placeholder="Your AddressLine2">
                         </div>
-                        <div class="col-lg-2 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">City</label>    
                             <input type="text" class="form-control" name="city" placeholder="Your City">
                         </div>
-                        <div class="col-lg-2 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">State</label>    
                             <input type="text" class="form-control" name="state" placeholder="Your State">
                         </div>
-                        <div class="col-lg-2 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">Pin Code</label>    
                             <input type="number" class="form-control @error('pincode') is-invalid @enderror" value="{{old('pincode')}}" name="pincode" placeholder="Your Pin Code">
                                @error('pincode') <span class="text-danger">{{$message}}</span> @enderror
                         </div>
-                        <div class="col-lg-6 mb-2">
+                        <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                             <label class="form-label">Notes</label>    
                             <input type="longtext" class="form-control" name="notes" placeholder="Your Notes ">
                         </div>
