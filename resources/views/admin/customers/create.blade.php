@@ -68,6 +68,47 @@
                             </div>
                         </div>
                     </div>
+                    
+                </div>
+                <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
+                    <div class="card-header border-0 py-3">
+                        <div class="d-flex align-items-center">
+                           <i class="bi bi-geo-alt fs-3 text-warning me-2"></i>
+                            <div>
+                                <h4 class="mb-0 fw-bold">Address Information</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold"> Address Line 1 <span class="text-danger">*</span></label>
+                                <input type="longtext" name="address_line1" class="form-control rounded-3" placeholder="House No., Building, Street">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold"> Address Line 2 <span class="text-danger">*</span></label>
+                                <input type="longtext" name="address_line2" class="form-control rounded-3"  placeholder="Area, Landmark">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold"> Country</label>
+                                <select name="country" class="form-select">
+                                    <option value="India">India</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">State</label>
+                                <input type="text" name="state" class="form-control rounded-3"  placeholder="State">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">City</label>
+                                <input type="text" name="city" class="form-control rounded-3"  placeholder="City">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Pincode</label>
+                                <input type="text" name="pin_code" class="form-control rounded-3 maxlength="6" placeholder="244001">
+                            </div>
+                        </div>
+                    </div>                    
                 </div>
             </form>
         </div>
