@@ -72,26 +72,26 @@
                     <table class="table table-hover table-striped align-middle">
                         <thead class="table-light">
                             <tr class="table-primary">
-                                 <th>Id</th>
-                                    <th>Name</th>
-                                    <th>Company Name</th>
-                                    <th>Mobile</th>
-                                    <th>E-mail</th>
-                                    <th>Gst </th>
-                                    <th>Pan</th>
-                                    <th>Address One</th>
-                                    <th>Address Two</th>
-                                    <th>City</th>
-                                    <th>State</th>
-                                    <th>Pin Code</th>
-                                    <th>Notes</th>
-                                    <th>Status</th>
+                                 {{-- <th>Id</th> --}}
+                                    <th class="text-dark">Name</th>
+                                    <th class="text-dark">Company Name</th>
+                                    <th class="text-dark">Mobile</th>
+                                    <th class="text-dark">E-mail</th>
+                                    <th class="text-dark">Gst </th>
+                                    <th class="text-dark">Pan</th>
+                                    <th class="text-dark">Address One</th>
+                                    <th class="text-dark">Address Two</th>
+                                    <th class="text-dark">City</th>
+                                    <th class="text-dark">State</th>
+                                    <th class="text-dark">Pin Code</th>
+                                    <th class="text-dark">Notes</th>
+                                    <th class="text-dark">Status</th>
                             </tr>
                         </thead>
                          <tbody class="table-tbody" id="vendorTable">
                                 @forelse ($customers->sortBy('customer_id') as $item)  
                                     <tr>
-                                        <td class="text-secondary">{{ $item->customer_id }}.</td>
+                                        {{-- <td class="text-secondary">{{ $item->customer_id }}.</td> --}}
                                             <td class="text-primary">{{ $item->name }}</td>
                                             <td class="text-secondary">{{ $item->company_name }}</td>
                                             <td class="text-secondary">{{ $item->mobile }}</td>

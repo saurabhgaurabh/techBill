@@ -76,18 +76,18 @@
                     <table class="table table-hover table-striped align-middle">
                         <thead class="table-light">
                             <tr class="table-primary">
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Description</th>
-                                <th>Unit</th>
-                                <th>Item Type</th>
-                                <th>Category</th>
-                                <th>New MRP</th>
-                                <th>Old MRP</th>
-                                <th>Purchase Price</th>
-                                <th>Sale Price</th>
-                                <th>GST</th>
-                                <th>Actions</th>
+                                <th class="text-dark">ID</th>
+                                <th class="text-dark">Name</th>
+                                <th class="text-dark">Description</th>
+                                <th class="text-dark">Unit</th>
+                                <th class="text-dark">Item Type</th>
+                                <th class="text-dark">Category</th>
+                                <th class="text-dark">New MRP</th>
+                                <th class="text-dark">Old MRP</th>
+                                <th class="text-dark">Purchase Price</th>
+                                <th class="text-dark">Sale Price</th>
+                                <th class="text-dark">GST</th>
+                                <th class="text-dark">Actions</th>
                             </tr>
                         </thead>
                         <tbody>

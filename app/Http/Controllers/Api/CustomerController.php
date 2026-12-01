@@ -22,12 +22,12 @@ class CustomerController extends Controller
 
       public function store(Request $request){
         $validated = $request->validate([
-            'name' => 'required','regex:/^[a-zA-Z\s]+$/',
+            'name' => 'required|string',
             'mobile' => 'nullable', 'digits:10',
             'company_name' => 'nullable',
             'email'=>'nullable|email|unique:vendors,email',
-            'gstin' => 'nullable|string|maxlenght:15',
-            'pan' => 'nullable|string|maxlength:10',
+            'gstin' => 'nullable|string|digits:15',
+            'pan' => 'nullable|string|digits:10',
             'address_line1' => 'required',
             'address_line2' => 'nullable',
             'city' => 'nullable',

@@ -72,18 +72,18 @@
                     <table class="table table-hover table-striped align-middle">
                         <thead class="table-light">
                             <tr class="table-primary">
-                                <th>ID</th>
-                                <th>Invoice No</th>
-                                <th>Series Type</th>
-                                <th>Customer ID</th>
-                                <th>Invoice Date</th>
-                                <th>Supply Place</th>
-                                <th>Supply Type</th>
-                                <th>Payment Mode</th>
-                                <th>Payment Status</th>
-                                <th>Subtotal</th>
-                                <th>Discount</th>
-                                <th>Actions</th>
+                                <th class="text-dark">ID</th>
+                                <th class="text-dark">Invoice No</th>
+                                <th class="text-dark">Series Type</th>
+                                <th class="text-dark">Customer ID</th>
+                                <th class="text-dark">Invoice Date</th>
+                                <th class="text-dark">Supply Place</th>
+                                <th class="text-dark">Supply Type</th>
+                                <th class="text-dark">Payment Mode</th>
+                                <th class="text-dark">Payment Status</th>
+                                <th class="text-dark">Subtotal</th>
+                                <th class="text-dark">Discount</th>
+                                <th class="text-dark">Actions</th>
                             </tr>
                         </thead>
                         <tbody>

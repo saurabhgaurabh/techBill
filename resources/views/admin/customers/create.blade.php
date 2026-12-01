@@ -105,7 +105,7 @@
                             </div>
                             <div class="col-md-3 mb-3">
                                 <label class="form-label fw-semibold">Pincode</label>
-                                <input type="text" name="pin_code" class="form-control rounded-3 maxlength="6" placeholder="244001">
+                                <input type="text" name="pincode" class="form-control rounded-3 maxlength="6" placeholder="244001">
                             </div>
                         </div>
                     </div>                    

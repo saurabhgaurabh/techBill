@@ -73,20 +73,20 @@
                         <thead class="table-light">
                             <tr class="table-primary">
                             <th>Id</th>
-                            <th>Name</th>
-                            <th>Company Name</th>
-                            <th>Mobile</th>
-                            <th>E-mail</th>
-                            <th>Gst </th>
-                            <th>Pan</th>
-                            <th>Address One</th>
-                            <th>Address Two</th>
-                            <th>City</th>
-                            <th>State</th>
-                            <th>Pin Code</th>
-                            <th>Notes</th>
-                            <th>Status</th>
-                            <th >Actions</th>
+                            <th class="text-dark">Name</th>
+                            <th class="text-dark">Company Name</th>
+                            <th class="text-dark">Mobile</th>
+                            <th class="text-dark">E-mail</th>
+                            <th class="text-dark">Gst </th>
+                            <th class="text-dark">Pan</th>
+                            <th class="text-dark">Address One</th>
+                            <th class="text-dark">Address Two</th>
+                            <th class="text-dark">City</th>
+                            <th class="text-dark">State</th>
+                            <th class="text-dark">Pin Code</th>
+                            <th class="text-dark">Notes</th>
+                            <th class="text-dark">Status</th>
+                            <th class="text-dark" >Actions</th>
                             </tr>
                         </thead>
                         <tbody>
