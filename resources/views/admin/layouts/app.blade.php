@@ -6,6 +6,8 @@
     <link href="{{ asset('dist/css/variables.css') }}" rel="stylesheet">
       <link href="{{ asset('dist/css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('dist/css/tabler.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('dist/css/custome.css') }}" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
      <link rel="stylesheet" href="{{ asset('assets/iconsax/css/iconsax.css') }}">
@@ -17,7 +19,6 @@
 </head>
 
 <body class=" layout-fluid">
-
 @include('admin.layouts.header')
 <div class="content" style="background-color: #e2e6ff; margin-top: 0px; padding-top: 0px;">
     @yield('content')

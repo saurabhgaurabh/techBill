@@ -43,7 +43,8 @@
                             </div>
                             <div class="col-md-3 mb-2">
                                 <label class="form-label">Company Name</label>
-                                <input type="text" class="form-control" name="company_name" placeholder="Your Company Name">
+                                <input type="text" class="form-control" @error('company_name') is-invalid @enderror" value="{{old('company_name')}}" name="company_name" placeholder="Your Company Name">
+                                @error('company_name') <span class="text-danger">{{$message}}</span> @enderror
                             </div>
                             <div class="col-lg-3 mb-2">
                                 <label class="form-label">Mobile*</label>    
@@ -60,16 +61,11 @@
                         <h2 class="card-title">GST/Tax/Identity</h2>
                         <div class="col-lg-3 mb-2">
                             <label class="form-label">GSTIN</label>    
-                            <input type="text" class="form-control @error('gstin')is-invalid @enderror" value="{{old('gstin')}}" name="gstin" placeholder="Your Customer GSTIN Number">
-                            @error('gstin') <span class="text-danger">{{$message}}</span> @enderror
+                            <input type="text" class="form-control name="gstin" placeholder="Your Customer GSTIN Number">
                         </div>
                         <div class=" col-lg-3 mb-2">
                             <label class="form-label">Pan</label>    
                             <input type="text" class="form-control" name="pan" placeholder="Your Permanent Account Number">
-                        </div>
-                        <div class=" col-lg-3 mb-2">
-                            <label class="form-label">Document ID</label>    
-                            <input type="file" class="form-control" name="document_id" placeholder="Your Document ID">
                         </div>
                     </div></br>
                     <div class="row">
