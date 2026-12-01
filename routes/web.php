@@ -1,7 +1,7 @@
 <?php
 
 use App\Livewire\Admin\LiveChat;
-use App\Http\Controllers\Admin\UnregisterCustomerController;
+// use App\Http\Controllers\Admin\UnregisterCustomerController;
 use App\Http\Controllers\Admin\UnregisterVendorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CustomerController;
@@ -32,8 +32,11 @@ Route::get('/dashboard', function () {
     return view('admin.dashboard');
 })->name('dashboard');
 
-Route::resource('customers', CustomerController::class);
-Route::resource('withoutgstcustomer', UnregisterCustomerController::class);
+// Route::resource('customers', CustomerController::class);
+Route::prefix('customers')->name('customers.')->group( function () {
+    Route::get('/', [CustomerController::class, 'index'])->name('index');
+    Route::get('/create', [CustomerController::class, 'create'])->name('create');
+});
 
 
 Route::resource('venders', VenderController::class);

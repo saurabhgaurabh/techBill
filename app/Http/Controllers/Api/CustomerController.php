@@ -22,12 +22,12 @@ class CustomerController extends Controller
 
       public function store(Request $request){
         $validated = $request->validate([
-            'name' => ['required','regex:/^[a-zA-Z\s]+$/'],
-            'mobile' => ['required', 'digits:10' ],
+            'name' => 'required','regex:/^[a-zA-Z\s]+$/',
+            'mobile' => 'nullable', 'digits:10',
             'company_name' => 'nullable',
             'email'=>'nullable|email|unique:vendors,email',
-            'gstin' => 'required',
-            'pan' => 'required',
+            'gstin' => 'nullable|string|maxlenght:15',
+            'pan' => 'nullable|string|maxlength:10',
             'address_line1' => 'required',
             'address_line2' => 'nullable',
             'city' => 'nullable',
@@ -37,13 +37,7 @@ class CustomerController extends Controller
         ]);
         try {
             $customers = Customers::create($validated);
-            // return redirect()->route('customers.index')->with('success', 'Customers Created Successfully.');
-            return response()->json([
-            'status' => true,
-            'message' => 'Customer Created Successfully',
-            'data' => $customers
-        ], 201);
-            
+            return redirect()->route('customers.index')->with('success', 'Customers Created Successfully.');            
         } catch (\Exception $e) {
             dd($e->getMessage());
         }

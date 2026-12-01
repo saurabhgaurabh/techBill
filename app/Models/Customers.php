@@ -20,7 +20,7 @@ class Customers extends Model
     protected $primaryKey = 'customer_id';
     protected $keyType = 'int';
     public $incrementing = true;
-
+ 
     protected $fillable = [
        'name',
         'mobile',
