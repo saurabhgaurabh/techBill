@@ -1,7 +1,7 @@
 @extends('admin.layouts.app')
 @section('title','Create Vendor')
 @section('content')
-<div class="page-body">    
+<div class="page-body" x-data="salesForm()">    
     <div class="container-xl bg-white p-2 ">
         <div class="invoice-wrapper rounded-3 p-2">        
            <form action="{{ route('sales.store') }}" method="POST">
@@ -36,12 +36,11 @@
                     </div>
                     <div class="card-body" style="background: var(--cardbg)">
                         <div class="row g-5">
-                            <!-- Customer -->
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">
                                     Customer Name <span class="text-danger">*</span>
                                 </label>
-                                <select class="form-select rounded-3" name="customer_id" required>
+                                <select class="form-select rounded-3" name="customer_id" x-model="customerId" @change="loadCustomer()" required>
                                     <option>Select Customer</option>
                                     @foreach($customers ?? [] as $customer)
                                         <option value="{{ $customer->customer_id }}">
@@ -50,54 +49,43 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <!-- GST -->
-                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold">
-                                    GSTIN / UIN
-                                </label>
-                                <input
-                                    type="text" name="gst_number"
-                                    class="form-control rounded-3"
-                                    placeholder="GST Number">
+                            <div class="mt-4" x-show="customer" x-cloak>
+                                <div class="row g-4">
+                                    <div class="col-lg-3">
+                                        <small class="text-muted">Company Name</small>
+                                        <h6 x-text="customer?.company_name"></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted">GSTIN</small>
+                                        <h6 x-text="customer?.gstin"></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted">Address</small>
+                                        <h6 x-text="customer?.address_line1"></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted">Email</small>
+                                        <h6 x-text="customer?.email"></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted"> City</small>
+                                        <h6 x-text="customer?.city"></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted">State</small>
+                                        <h6 x-text="customer?.state"></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted"> Opening Balance</small>
+                                        <h6>₹ <span x-text="customer?.opening_balance ?? 0"></span></h6>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <small class="text-muted">Credit Limit</small>
+                                        <h6>₹ <span x-text="customer?.credit_limit ?? 0"></span></h6>
+                                    </div>
+                                </div>
                             </div>
-                            <!-- Mobile -->
-                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold">
-                                    Mobile Number
-                                </label>
-                                <input
-                                    type="text" name="mobile_number"
-                                    class="form-control rounded-3"
-                                    placeholder="Mobile">
-                            </div>
-                            <!-- Email -->
-                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold">
-                                    Email
-                                </label>
-                                <input
-                                    type="email"
-                                    class="form-control rounded-3"
-                                    placeholder="abc@gmail.com">
-                            </div>
-                            <!-- City -->
-                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold">
-                                    City
-                                </label>
-                                <input type="text" class="form-control rounded-3" placeholder="City">
-                            </div>
-                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold"> State </label>
-                                <input type="text" class="form-control rounded-3" placeholder="State">
-                            </div>
-                            <!-- Address -->
-                            <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold">Address</label>
-                                <textarea class="form-control rounded-3" rows="3" placeholder="Customer Address"></textarea>
-                            </div>
-                        </div>
-                    </div>
+                          
                 </div>
                 <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
                     <div class="card-header border-0 py-3">
@@ -129,7 +117,7 @@
                                 <label class="form-label fw-semibold">Invoice Date</label>
                                 <input type="date" name="invoice_date" class="form-control rounded-3">
                             </div>
-                            <div class=col-sm-3 col-md-6 col-lg-3 col-xl-3">
+                            <div class="col-sm-3 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Due Date</label>
                                 <input type="date" name="due_date" class="form-control rounded-3">
                             </div>
@@ -327,8 +315,24 @@
 @endsection
 
 <script>
-function salesItems(){
+
+function salesForm(){
     return {
+        customerId:'',
+        customer:null,
+        async loadCustomer(){
+            if(!this.customerId){
+                this.customer = null;
+                return;
+            }
+            let response = await fetch(
+                `/customers/customer-details/${this.customerId}`
+            );
+            this.customer = await response.json();
+            console.log(this.customer);
+            // let data = await response.text();
+                // console.log(data);
+        },
         items:[
             {
                 item_id:'',
@@ -360,4 +364,5 @@ function salesItems(){
         }
     }
 }
+
 </script>

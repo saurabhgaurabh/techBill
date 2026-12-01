@@ -36,6 +36,8 @@ Route::get('/dashboard', function () {
 Route::prefix('customers')->name('customers.')->group( function () {
     Route::get('/', [CustomerController::class, 'index'])->name('index');
     Route::get('/create', [CustomerController::class, 'create'])->name('create');
+    Route::get('/customer-details/{id}', [CustomerController::class,'customerDetails'])
+    ->name('customer.details');
 });
 
 

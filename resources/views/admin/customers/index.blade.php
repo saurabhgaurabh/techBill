@@ -72,7 +72,7 @@
                     <table class="table table-hover table-striped align-middle">
                         <thead class="table-light">
                             <tr class="table-primary">
-                                 {{-- <th>Id</th> --}}
+                                 <th>Id</th>
                                     <th class="text-dark">Name</th>
                                     <th class="text-dark">Company Name</th>
                                     <th class="text-dark">Mobile</th>
@@ -91,7 +91,7 @@
                          <tbody class="table-tbody" id="vendorTable">
                                 @forelse ($customers->sortBy('customer_id') as $item)  
                                     <tr>
-                                        {{-- <td class="text-secondary">{{ $item->customer_id }}.</td> --}}
+                                        <td class="text-secondary">{{ $item->customer_id }}.</td>
                                             <td class="text-primary">{{ $item->name }}</td>
                                             <td class="text-secondary">{{ $item->company_name }}</td>
                                             <td class="text-secondary">{{ $item->mobile }}</td>

@@ -56,6 +56,11 @@ class CustomerController extends Controller
         $non_register = Customers::create($validated);
         return redirect()->back()->with('success', 'Customer created successfully.');
     }
+    public function customerDetails($id)
+    {
+        $customer = Customers::where('customer_id',$id)->first();
+        return response()->json($customer);
+    }
 }
 
 ?>
