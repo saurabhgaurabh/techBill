@@ -40,15 +40,17 @@
                         <div class="row g-5">
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Customer Name <span class="text-danger">*</span></label>
-                                <input type="text" name="name" class="form-control rounded-3" placeholder="Enter customer name" required>
+                                <input type="text" name="name" class="form-control rounded-3 @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="Enter customer name" required>
+                                @error('name')<span class="text-danger">{{ $message }}</span>@enderror
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Company Name</label>
-                                <input type="text" name="company_name" class="form-control rounded-3"  placeholder="Enter company name">
+                                <input type="text" name="company_name" class="form-control @error('company_name') is-invalid @enderror" value="{{ old('company_name') }}" placeholder="Enter company name" required>
+                                @error('company_name')<span class="text-danger">{{ $message }}</span>@enderror
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Mobile Number</label>
-                                <input type="number" name="mobile" class="form-control rounded-3 maxlength="10" placeholder="9876543210">
+                                <input type="number" name="mobile" class="form-control rounded-3" maxlength="10" placeholder="9876543210">
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Email</label>
@@ -83,11 +85,12 @@
                         <div class="row g-5">
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Address Line 1 <span class="text-danger">*</span></label>
-                                <input type="longtext" name="address_line1" class="form-control rounded-3" placeholder="House No., Building, Street">
+                                <input type="longtext" name="address_line1" class="form-control rounded-3 @error('address_line1') is-invalid @enderror" value="{{ old('address_line1') }}" placeholder="House No., Building, Street">
+                                @error('address_line1')<span class="text-danger">{{ $message }}</span>@enderror
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Address Line 2 <span class="text-danger">*</span></label>
-                                <input type="longtext" name="address_line2" class="form-control rounded-3"  placeholder="Area, Landmark">
+                                <input type="longtext" name="address_line2" class="form-control rounded-3" placeholder="Area, Landmark">
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Country</label>

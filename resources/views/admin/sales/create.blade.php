@@ -87,7 +87,7 @@
                             </div>
                           
                 </div>
-                <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
+                <div class="card shadow-sm border-0 rounded-4 mb-4 mt-5" style="background: var(--cardbg)">
                     <div class="card-header border-0 py-3">
                         <h4 class="mb-0 fw-bold text-dark">
                             <i class="bi bi-receipt text-warning me-2"></i>
@@ -222,7 +222,7 @@
                     <div class="col-lg-8">
                         <div class="invoice-section">
                             <div class="section-title">
-                                Special Notes
+                                Remarks
                             </div>
                             <div class="col-md-6 mb-3">
                                 <textarea class="form-control" rows="4"placeholder="Enter remarks or special notes"></textarea>

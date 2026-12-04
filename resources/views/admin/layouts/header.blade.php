@@ -260,23 +260,7 @@
                             </a>
                           </div>
                         </div>
-                        <div class="dropend">
-                          <a class="dropdown-item dropdown-toggle" href="#sidebar-authentication" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chart-scatter-3d">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M3 20l9 -7" />	<path d="M12 3v10l9 7" />	<path d="M17 12v.015" />	<path d="M17 4.015v.015" />	<path d="M21 8.015v.015" />	<path d="M12 19.015v.015" />	<path d="M3 12.015v.015" />	<path d="M7 8.015v.015" />	<path d="M3 4.015v.015" /></svg>
-                            Party Master
-                          </a>
-                          <div class="dropdown-menu">
-                            <a href="{{ route('customers.index') }}" class="dropdown-item {{ request()->routeIs('customers.*') ? 'active' : '' }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-cog">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />	<path d="M6 21v-2a4 4 0 0 1 4 -4h2.5" />	<path d="M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />	<path d="M19.001 15.5v1.5" />	<path d="M19.001 21v1.5" />	<path d="M22.032 17.25l-1.299 .75" />	<path d="M17.27 20l-1.3 .75" />	<path d="M15.97 17.25l1.3 .75" />	<path d="M20.733 20l1.3 .75" /></svg>
-                              Customer/Clients
-                            </a>
-                            <a href="{{ route('venders.index') }}"   class="dropdown-item {{ request()->routeIs('venders.*') ? 'active' : '' }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-empathize">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M9.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" />	<path d="M12 21.368l5.095 -5.096a3.088 3.088 0 1 0 -4.367 -4.367l-.728 .727l-.728 -.727a3.088 3.088 0 1 0 -4.367 4.367l5.095 5.096" /></svg>
-                                  Vender/Suppliers
-                            </a>
-                          </div>
-                        </div>
-                        <div class="dropend">
+                          <div class="dropend">
                           <a class="dropdown-item dropdown-toggle" href="#sidebar-authentication" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-building-factory-2">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M3 21h18" />	<path d="M5 21v-12l5 4v-4l5 4h4" />	<path d="M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582" />	<path d="M9 17h1" />	<path d="M14 17h1" /></svg>
                             Item Master
@@ -297,6 +281,22 @@
                             <a href="./sign-in-link.html" class="dropdown-item">
                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-unity">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M14 3l6 4v7" />	<path d="M18 17l-6 4l-6 -4" />	<path d="M4 14v-7l6 -4" />	<path d="M4 7l8 5v9" />	<path d="M20 7l-8 5" /></svg>
                               Unit of Measure (UOM)
+                            </a>
+                          </div>
+                        </div>
+                        <div class="dropend">
+                          <a class="dropdown-item dropdown-toggle" href="#sidebar-authentication" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chart-scatter-3d">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M3 20l9 -7" />	<path d="M12 3v10l9 7" />	<path d="M17 12v.015" />	<path d="M17 4.015v.015" />	<path d="M21 8.015v.015" />	<path d="M12 19.015v.015" />	<path d="M3 12.015v.015" />	<path d="M7 8.015v.015" />	<path d="M3 4.015v.015" /></svg>
+                            Party Master
+                          </a>
+                          <div class="dropdown-menu">
+                            <a href="{{ route('customers.index') }}" class="dropdown-item {{ request()->routeIs('customers.*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-cog">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />	<path d="M6 21v-2a4 4 0 0 1 4 -4h2.5" />	<path d="M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />	<path d="M19.001 15.5v1.5" />	<path d="M19.001 21v1.5" />	<path d="M22.032 17.25l-1.299 .75" />	<path d="M17.27 20l-1.3 .75" />	<path d="M15.97 17.25l1.3 .75" />	<path d="M20.733 20l1.3 .75" /></svg>
+                              Customer/Clients
+                            </a>
+                            <a href="{{ route('venders.index') }}"   class="dropdown-item {{ request()->routeIs('venders.*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-empathize">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M9.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" />	<path d="M12 21.368l5.095 -5.096a3.088 3.088 0 1 0 -4.367 -4.367l-.728 .727l-.728 -.727a3.088 3.088 0 1 0 -4.367 4.367l5.095 5.096" /></svg>
+                                  Vender/Suppliers
                             </a>
                           </div>
                         </div>
