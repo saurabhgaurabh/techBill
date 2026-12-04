@@ -14,20 +14,23 @@ class SalesController extends Controller
         return $request->validate([
             'invoice_no' => 'nullable|string|max:50',
             'series_type' => 'required|string|max:100',
-            'item_name' => 'required|string|max:50',
-            'customer_id' => 'required|numeric|max:50',
+            'item_name' => 'nullable|string|max:50',
+            'item_id' => 'nullable|exists:items,item_id',
+            'customer_name' => 'nullable|string|max:100',
+            'customer_id' => 'nullable|numeric|max:50',
+            'country' => 'nullable|string|min:2',
             'city' => 'nullable|string|min:2',
             'state' => 'nullable|string|min:2',
-            'state' => 'nullable|string|min:2',
-            'mobile' => 'nullable|numeric|max:15',           
+            'mobile' => 'nullable|digits_between:10,15',    
+            'email' => 'nullable|email|max:100',     
             'hns_sac' => 'nullable|string|min:2',
-            'gst_uin' => 'nullable|alphanumeric|min:2',
+            'gst_uin_no' => 'nullable|alphanumeric|min:2',
             'new_mrp' => 'nullable|numeric|min:1',
             'old_mrp' => 'nullable|numeric|min:1',
-            'qty' => 'required|numeric',
-            'rate' => 'required|numeric',
+            'qty' => 'nullable|numeric',
+            'rate' => 'nullable|numeric',
             'gst_rate' => 'nullable|numeric',
-            'amount' => 'required| numeric',
+            'amount' => 'nullable|numeric',
             'invoice_date' => 'nullable|date',
             'due_date' => 'nullable|date',
             'place_of_supply' => 'nullable|string|max:100',
@@ -55,7 +58,7 @@ class SalesController extends Controller
                         // ->latest() to get the latest data
                         ->orderBy('sale_id', 'asc')  // to get the data by asc order
                         // ->get();
-                        ->paginate(10);
+                        ->paginate(10); 
         return view('admin.sales.index', compact('salesdata'));
     }
      public function create()  
@@ -75,7 +78,11 @@ class SalesController extends Controller
             //     'message' => 'Sales Created Successfully',
             //     'salesdata' => $sales
             // ], 201);
-            return redirect('sales.index')->back()->with('Success', 'Sales Create Successfully');
+            // dd($request->all());
+            //    if ($validated->fails()) {
+            //         dd($validated->errors()->toArray(), $request->all());
+            //     }
+            return redirect()->route('sales.index')->with('Success', 'Sales Create Successfully');
 
         } catch (\Exception $e) {
             return response()->json([

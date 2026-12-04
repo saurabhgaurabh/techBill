@@ -51,37 +51,55 @@
                             </div>
                             <div class="mt-4" x-show="customer" x-cloak>
                                 <div class="row g-4">
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted">Company Name</small>
-                                        <h6 x-text="customer?.company_name"></h6>
+                                        <h4 x-text="customer?.company_name"></h4>
+                                        <input type="hidden" name="company_name" :value="customer?.company_name">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted">GSTIN</small>
-                                        <h6 x-text="customer?.gstin"></h6>
+                                        <h4 x-text="customer?.gstin"></h4>
+                                        <input type="hidden" name="gst_uin_no" :value="customer?.gst_uin_no">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted">Address</small>
-                                        <h6 x-text="customer?.address_line1"></h6>
+                                        <h4 x-text="customer?.address_line1"></h4>
+                                        <input type="hidden" name="address_line1" :value="customer?.address_line1">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted">Email</small>
-                                        <h6 x-text="customer?.email"></h6>
+                                        <h4 x-text="customer?.email"></h4>
+                                        <input type="hidden" name="email" :value="customer?.email">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
+                                        <small class="text-muted"> Mobile</small>
+                                        <h4 x-text="customer?.mobile"></h4>
+                                        <input type="hidden" name="mobile" :value="customer?.mobile">
+                                    </div>
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted"> City</small>
-                                        <h6 x-text="customer?.city"></h6>
+                                        <h4 x-text="customer?.city"></h4>
+                                        <input type="hidden" name="city" :value="customer?.city">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted">State</small>
-                                        <h6 x-text="customer?.state"></h6>
+                                        <h4 x-text="customer?.state"></h4>
+                                        <input type="hidden" name="state" :value="customer?.state">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
+                                        <small class="text-muted">Country</small>
+                                        <h4 x-text="customer?.country"></h4>
+                                        <input type="hidden" name="country" :value="customer?.country">
+                                    </div>
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted"> Opening Balance</small>
-                                        <h6>₹ <span x-text="customer?.opening_balance ?? 0"></span></h6>
+                                        <h4>₹ <span x-text="customer?.opening_balance ?? 0"></span></h4>
+                                        <input type="hidden" name="opening_balance" :value="customer?.opening_balance ?? 0">
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                         <small class="text-muted">Credit Limit</small>
-                                        <h6>₹ <span x-text="customer?.credit_limit ?? 0"></span></h6>
+                                        <h4>₹ <span x-text="customer?.credit_limit ?? 0"></span></h4>
+                                        <input type="hidden" name="credit_limit" :value="customer?.credit_limit ?? 0">
                                     </div>
                                 </div>
                             </div>
@@ -123,7 +141,7 @@
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Payment Status</label>
-                                <select class="form-select rounded-3" wire:model="payment_status">
+                                <select class="form-select rounded-3" name="payment_status">
                                     <option>Pending</option>
                                     <option>Paid</option>
                                     <option>Partial</option>
@@ -133,7 +151,7 @@
                                 <label class="form-label fw-semibold">
                                     Payment Mode
                                 </label>
-                                <select class="form-select rounded-3" wire:model="payment_mode">
+                                <select class="form-select rounded-3" name="payment_mode">
                                     <option>Cash</option>
                                     <option>UPI</option>
                                     <option>Card</option>
@@ -178,35 +196,35 @@
                                     <template x-for="(item,index) in items" :key="index">
                                         <tr>
                                             <td>
-                                                <select class="form-select rounded-3" x-model="item.item_id">
-                                                    <option value="">Select Item</option>
+                                                {{-- <select class="form-select rounded-3" x-model="item?.item_id" name="'item_name">
+                                                    <option value="{{}}">Select Item</option>
                                                     @foreach($getItem ?? [] as $product)
                                                     <option value="{{ $product->item_id }}">
                                                         {{ $product->item_name }}
                                                     </option>
                                                     @endforeach
-                                                </select>
+                                                </select> --}}
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn">
+                                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_sac" name="hns_sac">
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control rounded-3" x-model="item.qty">
+                                                    <input type="number" class="form-control rounded-3" x-model="item.qty" name="qty" placeholder="Qty">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp">
+                                                <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp" name="new_mrp">
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp">
+                                                    <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp" name="old_mrp">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate">
+                                                <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate" name="rate">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst">
+                                                <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst_rate" name="gst_rate">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" x-model="item.amount">
+                                                <input type="number" class="form-control rounded-3" x-model="item.amount" name="amount">
                                                 </td>
                                                 <td>
                                                 <button type="button" @click="removeRow(index)" class="btn btn-md btn-danger rounded-3"> <i class="bi bi-trash"></i></button>
@@ -225,7 +243,7 @@
                                 Remarks
                             </div>
                             <div class="col-md-6 mb-3">
-                                <textarea class="form-control" rows="4"placeholder="Enter remarks or special notes"></textarea>
+                                <textarea class="form-control" name="remarks" rows="4" placeholder="Enter remarks or special notes"></textarea>
                             </div>
                         </div>
                     </div>
