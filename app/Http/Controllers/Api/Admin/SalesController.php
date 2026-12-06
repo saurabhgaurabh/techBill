@@ -19,7 +19,9 @@ class SalesController extends Controller
             'customer_name' => 'nullable|string|max:100',
             'customer_id' => 'nullable|numeric|max:50',
             'item_name' => 'nullable|string|max:50',
-            'item_id' => 'nullable|exists:items,item_id',
+            // 'item_id' => 'nullable|exists:items,item_id',
+            'items' => 'required|array|min:1',
+            'items.*.item_id' => 'required|exists:items,item_id',
             'country' => 'nullable|string|min:2',
             'city' => 'nullable|string|min:2',
             'state' => 'nullable|string|min:2',
@@ -57,41 +59,33 @@ class SalesController extends Controller
    public function index()
     {
         $salesdata = SalesModel::with('customer')
-                        // ->latest() to get the latest data
-                        ->orderBy('sale_id', 'asc')  // to get the data by asc order
-                        // ->get();
-                        ->paginate(10); 
+                // ->latest() to get the latest data
+                ->orderBy('sale_id', 'asc')  // to get the data by asc order
+                // ->get();
+                ->paginate(10); 
         return view('admin.sales.index', compact('salesdata'));
     }
      public function create()  
-    {
-        $customers = Customers::orderBy('name', 'asc')->get();
-        $getItem = Item::orderBy('item_name','asc')->get();
-        return view('admin.sales.create', compact('customers', 'getItem'));
-    }
+        {
+            $customers = Customers::orderBy('name', 'asc')->get();
+            $getItem = Item::orderBy('item_name','asc')->get();
+            return view('admin.sales.create', compact('customers', 'getItem'));
+        }
 
      public function store(Request $request)
     {
         try {
             $salesData = $this->validation($request);
             $sales = SalesModel::create($salesData);
-            // return response()->json([
-            //     'success' => true,
-            //     'message' => 'Sales Created Successfully',
-            //     'salesdata' => $sales
-            // ], 201);
-            // dd($request->all());
-            //    if ($validated->fails()) {
-            //         dd($validated->errors()->toArray(), $request->all());
-            //     }
-            $item = Item::findOrFail($request->item_id);
-            SaleItem::create([
-                'sale_id' => $sales->sale_id,
-                'item_id' => $item->item_id,
-                'item_name' => $item->item_name,
-            ]);
+            foreach($request->items as $row){
+                $item = Item::findOrFail($row['item_id']);
+                SaleItem::create([
+                    'sale_id'   => $sales->sale_id,
+                    'item_id'   => $item->item_id,
+                    'item_name' => $item->item_name,
+                ]);
+            }
             return redirect()->route('sales.index')->with('Success', 'Sales Create Successfully');
-
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,

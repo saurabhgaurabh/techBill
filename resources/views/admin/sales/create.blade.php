@@ -169,6 +169,7 @@
                         </h4>
                         <button 
                             @click="addRow()"
+                            {{-- @click="addItem()" --}}
                             type="button"
                             class="btn btn-sm rounded-3 text-white"
                             style="background:#eb5a25;">
@@ -196,7 +197,7 @@
                                     <template x-for="(item,index) in items" :key="index">
                                         <tr>
                                             <td>
-                                                <select class="form-select rounded-3" x-model="item?.item_id" name="item_id">
+                                                <select class="form-select rounded-3" x-model="item?.item_id" :name="'items['+index+'][item_id]'">
                                                     <option value="">Select Item</option>
                                                     @foreach($getItem ?? [] as $product)
                                                     <option value="{{ $product->item_id }}">
@@ -206,25 +207,25 @@
                                                 </select>
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_sac" name="hns_sac">
+                                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_sac" :name="'items['+index+'][hsn_sac]'">
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control rounded-3" x-model="item.qty" name="qty" placeholder="Qty">
+                                                    <input type="number" class="form-control rounded-3" x-model="item.qty" :name="'items['+index+'][qty]'" placeholder="Qty">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp" name="new_mrp">
+                                                <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp" :name="'items['+index+'][new_mrp]'">
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp" name="old_mrp">
+                                                    <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp" :name="'items['+index+'][old_mrp]'">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate" name="rate">
+                                                <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate" :name="'items['+index+'][rate]'">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst_rate" name="gst_rate">
+                                                <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst_rate" :name="'items['+index+'][gst_rate]'">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" x-model="item.amount" name="amount">
+                                                <input type="number" class="form-control rounded-3" x-model="item.amount" :name="'items['+index+'][amount]'">
                                                 </td>
                                                 <td>
                                                 <button type="button" @click="removeRow(index)" class="btn btn-md btn-danger rounded-3"> <i class="bi bi-trash"></i></button>
