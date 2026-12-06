@@ -1,11 +1,13 @@
 <?php
 namespace App\Http\Controllers\Api\Admin;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\SalesModel;
 use App\Models\Customers;
 use App\Models\Item;
+use App\Models\SaleItem;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class SalesController extends Controller
 {
@@ -14,10 +16,10 @@ class SalesController extends Controller
         return $request->validate([
             'invoice_no' => 'nullable|string|max:50',
             'series_type' => 'required|string|max:100',
-            'item_name' => 'nullable|string|max:50',
-            'item_id' => 'nullable|exists:items,item_id',
             'customer_name' => 'nullable|string|max:100',
             'customer_id' => 'nullable|numeric|max:50',
+            'item_name' => 'nullable|string|max:50',
+            'item_id' => 'nullable|exists:items,item_id',
             'country' => 'nullable|string|min:2',
             'city' => 'nullable|string|min:2',
             'state' => 'nullable|string|min:2',
@@ -82,6 +84,12 @@ class SalesController extends Controller
             //    if ($validated->fails()) {
             //         dd($validated->errors()->toArray(), $request->all());
             //     }
+            $item = Item::findOrFail($request->item_id);
+            SaleItem::create([
+                'sale_id' => $sales->sale_id,
+                'item_id' => $item->item_id,
+                'item_name' => $item->item_name,
+            ]);
             return redirect()->route('sales.index')->with('Success', 'Sales Create Successfully');
 
         } catch (\Exception $e) {

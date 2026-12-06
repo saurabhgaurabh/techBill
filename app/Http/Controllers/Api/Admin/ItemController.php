@@ -95,4 +95,10 @@ class ItemController extends Controller
     //         'message' => 'Item Deleted Successfully'
     //     ]);
     // }
+    // public function details($id)
+    // {
+    //     $item = Item::findOrFail($id);
+
+    //     return response()->json($item);
+    // }
 }

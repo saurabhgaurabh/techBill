@@ -196,14 +196,14 @@
                                     <template x-for="(item,index) in items" :key="index">
                                         <tr>
                                             <td>
-                                                {{-- <select class="form-select rounded-3" x-model="item?.item_id" name="'item_name">
-                                                    <option value="{{}}">Select Item</option>
+                                                <select class="form-select rounded-3" x-model="item?.item_id" name="item_id">
+                                                    <option value="">Select Item</option>
                                                     @foreach($getItem ?? [] as $product)
                                                     <option value="{{ $product->item_id }}">
                                                         {{ $product->item_name }}
                                                     </option>
                                                     @endforeach
-                                                </select> --}}
+                                                </select>
                                                 </td>
                                                 <td>
                                                     <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_sac" name="hns_sac">

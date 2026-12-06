@@ -3,6 +3,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Customers;
+use app\Models\SaleItem;
 
 class SalesModel extends Model
 {
@@ -57,4 +58,8 @@ class SalesModel extends Model
     // {
     //     return $this->belongsTo(Items::class, 'item_id', 'item_id');
     // }
+    public function saleItems()
+    {
+        return $this->hasMany(SaleItem::class,'sale_id','sale_id');
+    }
 }
