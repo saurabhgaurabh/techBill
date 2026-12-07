@@ -44,9 +44,7 @@
                                     <option value="">Select Customer</option>
                                     @foreach($customers ?? [] as $customer)
                                         <option value="{{ $customer->customer_id }}"
-                                            {{-- @if(old('customer_id') == $customer->customer_id) selected @endif --}}
-                                            {{old('customer_id') == $customer->customer_id ? 'selected' : ''}}
-                                            >
+                                            {{old('customer_id') == $customer->customer_id ? 'selected' : ''}} >
                                             {{ $customer->name }}
                                         </option>
                                     @endforeach
@@ -246,7 +244,7 @@
                                                 <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst_percent" :name="'items['+index+'][gst_percent]'" @input="calculateItem(item)">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" x-model="item.amount" :name="'items['+index+'][amount]'" readonly>
+                                                <input type="number" class="form-control rounded-3" x-model="item.amount" :name="'items['+index+'][amount]'" readonly placeholder="Amount">
                                                 </td>
                                                 <td>
                                                 <button type="button" @click="removeRow(index)" class="btn btn-md btn-danger rounded-3"> <i class="bi bi-trash"></i></button>
@@ -283,7 +281,8 @@
                                         Sub Total
                                     </span>
                                     <strong>
-                                        ₹ 0.00
+                                         ₹ <span x-text="subTotal || '0.00'"></span>
+                                         <input name="subtotal" type="hidden" x-bind:value="subTotal || '0.00'">
                                     </strong>
                                 </div>
                                 <div class="d-flex justify-content-between mb-3">
@@ -299,7 +298,8 @@
                                         Taxable Amount
                                     </span>
                                     <strong>
-                                        ₹ 0.00
+                                        ₹ <span x-text="taxAmount || '0.00'"></span>
+                                        <input name="taxAmount" type="hidden" x-bind:value="taxAmount || '0.00'">
                                     </strong>
                                 </div>
                                 <hr>
@@ -363,18 +363,7 @@
 <script>
 
 function salesForm(){
-    return {
-        // getItemDetails(event,index){ // for hns auto fill
-        //     let selected = event.target.selectedOptions[0];
-        //     let item = this.items[index];
-
-        //     this.items[index].hsn_code = selected.dataset.hsn;
-        //     this.items[index].new_mrp = selected.dataset.mrp;
-        //     this.items[index].old_mrp = selected.dataset.oldMrp;
-        //     this.items[index].rate = selected.dataset.mrp;
-        //     this.items[index].gst_percent = selected.dataset.gst;
-        // },
-      
+    return {      
         getItemDetails(event,index){
             let selected = event.target.selectedOptions[0];
             let item = this.items[index];
@@ -439,7 +428,26 @@ function salesForm(){
             if(this.items.length > 1){
                 this.items.splice(index,1);
             }
-        }
+        },
+        get subTotal() {
+            return this.items.reduce((total, item) => {
+                return total + (parseFloat(item.amount) || 0);
+            }, 0).toFixed(2);
+        },
+       get taxAmount() {
+    return this.items.reduce((total, item) => {
+
+        let qty = parseFloat(item.qty) || 0;
+        let rate = parseFloat(item.rate) || 0;
+        let gst = parseFloat(item.gst_percent) || 0;
+
+        let basic = qty * rate;
+        let gstAmount = (basic * gst) / 100;
+
+        return total + gstAmount;
+
+    }, 0).toFixed(2);
+},
     }
 }
 
