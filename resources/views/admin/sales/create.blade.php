@@ -167,7 +167,7 @@
                         </div>
                     </div>
                 </div>
-                <div   x-data="salesItems()" class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
+                <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
                     <div class="card-header border-0 py-3 d-flex justify-content-between align-items-center" >
                         <h4 class="mb-0 fw-bold">
                             <i class="bi bi-box-seam text-warning me-2"></i>
@@ -204,7 +204,7 @@
                                         <tr>
                                             <td>
                                                 <select class="form-select rounded-3 @error('item_id') is-invalid @enderror" 
-                                                x-model="item?.item_id"
+                                                x-model="item.item_id"
                                                  :name="'items['+index+'][item_id]'"
                                                 @change="getItemDetails($event, index)"
                                                 >
@@ -212,8 +212,10 @@
                                                     @foreach($getItem ?? [] as $product)
                                                     <option value="{{ $product->item_id }}"
                                                         data-hsn="{{$product->hsn_code}}"
-                                                        data-mrp="{{$product->new_mrp}}" 
-                                                         >
+                                                        data-mrp="{{$product->new_mrp}}"
+                                                        data-old-mrp="{{$product->old_mrp}}" 
+                                                        data-rate="{{$product->rate}}"
+                                                         data-gst="{{$product->gst_percent}}">
                                                         {{ $product->item_name }}
                                                     </option>
                                                     @endforeach
@@ -229,22 +231,22 @@
                                                     <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_code" :name="'items['+index+'][hsn_code]'" readonly>
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control rounded-3" x-model="item.qty" :name="'items['+index+'][qty]'" placeholder="Qty">
+                                                    <input type="number" class="form-control rounded-3" x-model="item.qty" :name="'items['+index+'][qty]'" @input="calculateItem(item)" placeholder="Qty">
                                                 </td>
                                                 <td>
                                                 <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp" :name="'items['+index+'][new_mrp]'" readonly>
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp" :name="'items['+index+'][old_mrp]'">
+                                                    <input type="number" class="form-control rounded-3 readonly" placeholder="Old MRP" x-model="item.old_mrp" :name="'items['+index+'][old_mrp]'">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate" :name="'items['+index+'][rate]'">
+                                                <input type="number" class="form-control rounded-3" placeholder="Rate" x-model="item.rate" :name="'items['+index+'][rate]'" @input="calculateItem(item)">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst_rate" :name="'items['+index+'][gst_rate]'">
+                                                <input type="number" class="form-control rounded-3" placeholder="%" x-model="item.gst_percent" :name="'items['+index+'][gst_percent]'" @input="calculateItem(item)">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" x-model="item.amount" :name="'items['+index+'][amount]'">
+                                                <input type="number" class="form-control rounded-3" x-model="item.amount" :name="'items['+index+'][amount]'" readonly>
                                                 </td>
                                                 <td>
                                                 <button type="button" @click="removeRow(index)" class="btn btn-md btn-danger rounded-3"> <i class="bi bi-trash"></i></button>
@@ -362,11 +364,38 @@
 
 function salesForm(){
     return {
-        getItemDetails(event,index){ // for hns auto fill
+        // getItemDetails(event,index){ // for hns auto fill
+        //     let selected = event.target.selectedOptions[0];
+        //     let item = this.items[index];
+
+        //     this.items[index].hsn_code = selected.dataset.hsn;
+        //     this.items[index].new_mrp = selected.dataset.mrp;
+        //     this.items[index].old_mrp = selected.dataset.oldMrp;
+        //     this.items[index].rate = selected.dataset.mrp;
+        //     this.items[index].gst_percent = selected.dataset.gst;
+        // },
+      
+        getItemDetails(event,index){
             let selected = event.target.selectedOptions[0];
-            this.items[index].hsn_code = selected.dataset.hsn;
-            this.items[index].new_mrp = selected.dataset.mrp;
+            let item = this.items[index];
+            item.hsn_code = selected.dataset.hsn;
+            item.new_mrp = selected.dataset.mrp;
+            item.old_mrp = selected.dataset.oldMrp;
+            item.rate = selected.dataset.rate || selected.dataset.mrp;
+            item.gst_percent = selected.dataset.gst;           
+            item.qty = 1; // default qty            
+            this.calculateItem(item);// amount calculate
         },
+          calculateItem(item)
+            {
+                let qty = parseFloat(item.qty) || 0;
+                let rate = parseFloat(item.rate) || 0;
+                let gstPercent = parseFloat(item.gst_percent) || 0;
+
+                let taxableAmount  = qty * rate;
+                let gstAmount = (taxableAmount * gstPercent) / 100;
+                item.amount = (taxableAmount + gstAmount).toFixed(2);
+            },
         customerId:'',
         customer:null,
         async loadCustomer(){
@@ -387,11 +416,11 @@ function salesForm(){
                 item_id:'',
                 hsn_code:'',
                 qty:1,
-                new_mrp:'',
-                old_mrp:'',
-                rate:'',
-                gst:'',
-                amount:''
+                new_mrp:0,
+                old_mrp:0,
+                rate:0,
+                gst_percent:0,
+                amount:0
             }
         ],
         addRow(){
@@ -402,7 +431,7 @@ function salesForm(){
                 new_mrp:'',
                 old_mrp:'',
                 rate:'',
-                gst:'',
+                gst_percent:'',
                 amount:''
             });
         },

@@ -84,6 +84,11 @@ class SalesController extends Controller
                     'item_id'   => $item->item_id,
                     'item_name' => $item->item_name,
                     'hsn_code'  => $row['hsn_code'] ?? null,
+                    'qty' => $row['qty'],
+                    'new_mrp' => $row['new_mrp'] ?? null,
+                    'old_mrp' => $row['old_mrp'] ?? null,
+                    'rate' => $row['rate'] ?? null,
+                    'gst_percent' => $row['gst_percent'] ?? null,
                 ]);
             }
             return redirect()->route('sales.index')->with('Success', 'Sales Create Successfully');
