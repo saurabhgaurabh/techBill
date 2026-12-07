@@ -14,7 +14,7 @@ class SaleItem extends Model
         'sale_id',
         'item_id',
         'item_name',
-        'hsn_sac_code',
+        'hsn_code',
         'quantity',
         'unit',
         'mrp',

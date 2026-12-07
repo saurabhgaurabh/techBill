@@ -76,13 +76,14 @@
                                 <th class="text-dark">Invoice No</th>
                                 <th class="text-dark">Series Type</th>
                                 <th class="text-dark">Customer ID</th>
-                                <th class="text-dark">Invoice Date</th>
-                                <th class="text-dark">Supply Place</th>
-                                <th class="text-dark">Supply Type</th>
+                                <th class="text-dark">Invoice Date</th>                                
                                 <th class="text-dark">Payment Mode</th>
                                 <th class="text-dark">Payment Status</th>
+                                <th class="text-dark">Qty</th>
                                 <th class="text-dark">Subtotal</th>
+                                <th class="text-dark">Grand Total</th>
                                 <th class="text-dark">Discount</th>
+                                <th class="text-dark">Remarks</th>
                                 <th class="text-dark">Actions</th>
                             </tr>
                         </thead>
@@ -94,8 +95,6 @@
                                 <td class="text-secondary">{{$item->series_type}}</td>
                                 <td class="text-secondary"> {{ $item->customer->name ?? '-' }}</td>
                                 <td class="text-secondary">{{$item->invoice_date}}</td>
-                                <td class="text-secondary">{{$item->place_of_supply}}</td>
-                                <td class="text-secondary">{{$item->supply_type}}</td>
                                 <td class="text-cyan">{{$item->payment_mode}}</td>
                                 <td class="text-secondary">
                                     @if($item->payment_status == 'Pending')
@@ -107,8 +106,11 @@
                                     @else
                                       <span class="text-secondary">Unknown</span>
                                     @endif
+                                <td class="text-secondary">{{$item->qty}}</td>
                                 <td class="text-secondary">{{$item->subtotal}}</td>
                                 <td class="text-secondary">{{$item->discount_amount}}</td>
+                                <td class="text-secondary">{{$item->grand_total}}</td>
+                                <td class="text-secondary">{{$item->remarks}}</td>
                                 <td><a href="#" class="text-primary">Edit</a></td>
                             </tr>
                             @endforeach

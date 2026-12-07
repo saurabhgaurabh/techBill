@@ -23,7 +23,7 @@
                             </h2>
                         </div>
                         <div>
-                            <button class="btn text-white" style="background:#eb5a25;" type="submit">Save Invoice</button>
+                            <button class="btn text-white rounded-3" style="background:#eb5a25;" type="submit">Save Invoice</button>
                         </div>
                     </div>
                 </div>
@@ -40,14 +40,20 @@
                                 <label class="form-label fw-semibold">
                                     Customer Name <span class="text-danger">*</span>
                                 </label>
-                                <select class="form-select rounded-3" name="customer_id" x-model="customerId" @change="loadCustomer()" required>
-                                    <option>Select Customer</option>
+                                <select class="form-select rounded-3 @error('customer_id') is-invalid @enderror" name="customer_id" x-model="customerId" @change="loadCustomer()" required>
+                                    <option value="">Select Customer</option>
                                     @foreach($customers ?? [] as $customer)
-                                        <option value="{{ $customer->customer_id }}">
+                                        <option value="{{ $customer->customer_id }}"
+                                            {{-- @if(old('customer_id') == $customer->customer_id) selected @endif --}}
+                                            {{old('customer_id') == $customer->customer_id ? 'selected' : ''}}
+                                            >
                                             {{ $customer->name }}
                                         </option>
                                     @endforeach
                                 </select>
+                                @error('customer_id')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
                             </div>
                             <div class="mt-4" x-show="customer" x-cloak>
                                 <div class="row g-4">
@@ -197,23 +203,36 @@
                                     <template x-for="(item,index) in items" :key="index">
                                         <tr>
                                             <td>
-                                                <select class="form-select rounded-3" x-model="item?.item_id" :name="'items['+index+'][item_id]'">
+                                                <select class="form-select rounded-3 @error('item_id') is-invalid @enderror" 
+                                                x-model="item?.item_id"
+                                                 :name="'items['+index+'][item_id]'"
+                                                @change="getItemDetails($event, index)"
+                                                >
                                                     <option value="">Select Item</option>
                                                     @foreach($getItem ?? [] as $product)
-                                                    <option value="{{ $product->item_id }}">
+                                                    <option value="{{ $product->item_id }}"
+                                                        data-hsn="{{$product->hsn_code}}"
+                                                        data-mrp="{{$product->new_mrp}}" 
+                                                         >
                                                         {{ $product->item_name }}
                                                     </option>
                                                     @endforeach
                                                 </select>
+                                                @error('item_id')
+                                                    <span class="text-danger small fw-semibold">
+                                                        <i class="bi bi-exclamation-circle me-1"></i>
+                                                        {{ $message }}
+                                                    </span>
+                                                @enderror
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_sac" :name="'items['+index+'][hsn_sac]'">
+                                                    <input type="text" class="form-control rounded-3" placeholder="HSN" x-model="item.hsn_code" :name="'items['+index+'][hsn_code]'" readonly>
                                                 </td>
                                                 <td>
                                                     <input type="number" class="form-control rounded-3" x-model="item.qty" :name="'items['+index+'][qty]'" placeholder="Qty">
                                                 </td>
                                                 <td>
-                                                <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp" :name="'items['+index+'][new_mrp]'">
+                                                <input type="number" class="form-control rounded-3" placeholder="MRP" x-model="item.new_mrp" :name="'items['+index+'][new_mrp]'" readonly>
                                                 </td>
                                                 <td>
                                                     <input type="number" class="form-control rounded-3" placeholder="Old MRP" x-model="item.old_mrp" :name="'items['+index+'][old_mrp]'">
@@ -324,6 +343,12 @@
                         </div>
                     </div>
                 </div>
+                 <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-3">Cancel</button>
+                    <button type="submit" class="btn rounded-3 text-white px-4" style="background:#eb5a25;">
+                        Save
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -337,6 +362,11 @@
 
 function salesForm(){
     return {
+        getItemDetails(event,index){ // for hns auto fill
+            let selected = event.target.selectedOptions[0];
+            this.items[index].hsn_code = selected.dataset.hsn;
+            this.items[index].new_mrp = selected.dataset.mrp;
+        },
         customerId:'',
         customer:null,
         async loadCustomer(){
@@ -355,7 +385,7 @@ function salesForm(){
         items:[
             {
                 item_id:'',
-                hsn:'',
+                hsn_code:'',
                 qty:1,
                 new_mrp:'',
                 old_mrp:'',
@@ -367,7 +397,7 @@ function salesForm(){
         addRow(){
             this.items.push({
                 item_id:'',
-                hsn:'',
+                hsn_code:'',
                 qty:1,
                 new_mrp:'',
                 old_mrp:'',

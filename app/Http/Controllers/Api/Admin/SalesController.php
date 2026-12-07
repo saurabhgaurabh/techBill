@@ -17,17 +17,17 @@ class SalesController extends Controller
             'invoice_no' => 'nullable|string|max:50',
             'series_type' => 'required|string|max:100',
             'customer_name' => 'nullable|string|max:100',
-            'customer_id' => 'nullable|numeric|max:50',
+            'customer_id' => 'required|exists:customers,customer_id',
             'item_name' => 'nullable|string|max:50',
-            // 'item_id' => 'nullable|exists:items,item_id',
+            'item_id' => 'nullable|exists:items,item_id',
             'items' => 'required|array|min:1',
             'items.*.item_id' => 'required|exists:items,item_id',
+            'items.*.hsn_sac' => 'nullable|string',
             'country' => 'nullable|string|min:2',
             'city' => 'nullable|string|min:2',
             'state' => 'nullable|string|min:2',
             'mobile' => 'nullable|digits_between:10,15',    
             'email' => 'nullable|email|max:100',     
-            'hns_sac' => 'nullable|string|min:2',
             'gst_uin_no' => 'nullable|alphanumeric|min:2',
             'new_mrp' => 'nullable|numeric|min:1',
             'old_mrp' => 'nullable|numeric|min:1',
@@ -83,6 +83,7 @@ class SalesController extends Controller
                     'sale_id'   => $sales->sale_id,
                     'item_id'   => $item->item_id,
                     'item_name' => $item->item_name,
+                    'hsn_code'  => $row['hsn_code'] ?? null,
                 ]);
             }
             return redirect()->route('sales.index')->with('Success', 'Sales Create Successfully');

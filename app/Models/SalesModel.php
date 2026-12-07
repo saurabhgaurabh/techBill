@@ -23,7 +23,7 @@ class SalesModel extends Model
         'state',
         'mobile',
         'email',
-        'hns_sac',
+        'hsn_code',
         'gst_uin_no',
         'new_mrp',
         'old_mrp',
