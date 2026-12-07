@@ -78,6 +78,7 @@ class SalesController extends Controller
             $salesData = $this->validation($request);
             $sales = SalesModel::create($salesData);
             $salesData['subtotal'] = $request->subtotal;
+            $salesData['taxable_amount'] = $request->taxable_amount;
             foreach($request->items as $row){
                 $item = Item::findOrFail($row['item_id']);
                 SaleItem::create([

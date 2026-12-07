@@ -299,7 +299,7 @@
                                     </span>
                                     <strong>
                                         ₹ <span x-text="taxAmount || '0.00'"></span>
-                                        <input name="taxAmount" type="hidden" x-bind:value="taxAmount || '0.00'">
+                                        <input name="taxable_amount" type="hidden" x-bind:value="taxAmount || '0.00'">
                                     </strong>
                                 </div>
                                 <hr>
@@ -434,20 +434,16 @@ function salesForm(){
                 return total + (parseFloat(item.amount) || 0);
             }, 0).toFixed(2);
         },
-       get taxAmount() {
-    return this.items.reduce((total, item) => {
-
-        let qty = parseFloat(item.qty) || 0;
-        let rate = parseFloat(item.rate) || 0;
-        let gst = parseFloat(item.gst_percent) || 0;
-
-        let basic = qty * rate;
-        let gstAmount = (basic * gst) / 100;
-
-        return total + gstAmount;
-
-    }, 0).toFixed(2);
-},
+        get taxAmount() {
+            return this.items.reduce((total, item) => {
+                let qty = parseFloat(item.qty) || 0;
+                let rate = parseFloat(item.rate) || 0;
+                let gst = parseFloat(item.gst_percent) || 0;
+                let basic = qty * rate;
+                let gstAmount = (basic * gst) / 100;
+                return total + gstAmount;
+            }, 0).toFixed(2);
+        },
     }
 }
 
