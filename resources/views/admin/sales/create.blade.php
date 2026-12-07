@@ -194,7 +194,7 @@
                                         <th>Rate</th>
                                         <th>GST %</th>
                                         <th>Amount</th>
-                                        <th>#</th>
+                                        <th>Remove</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -258,6 +258,48 @@
                 </div>
                 <div class="row">   
                     <div class="col-lg-8">
+                        <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
+                    <div class="card-header border-0 py-3 d-flex justify-content-between align-items-center" >
+                        <h4 class="mb-0 fw-bold">
+                             <i class="bi bi-receipt-cutoff text-warning me-2"></i>      
+                           Tax Summary
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-center">
+                                <thead >
+                                    <tr class="text-muted">
+                                        <th>CGST%</th>
+                                        <th>SGST%</th>
+                                        <th>IGST%</th>
+                                        <th>CESS%</th>
+                                        <th>Discount%</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                        <tr>
+                                            <td>
+                                                <input type="text" class="form-control rounded-3" placeholder="CGST">
+                                            </td>                                              
+                                            <td>
+                                                <input type="text" class="form-control rounded-3" placeholder="SGST">
+                                            </td>                                              
+                                            <td>
+                                                <input type="text" class="form-control rounded-3" placeholder="IGST">
+                                            </td>                                              
+                                            <td>
+                                                <input type="text" class="form-control rounded-3" placeholder="CESS">
+                                            </td>                                              
+                                            <td>
+                                                <input type="text" class="form-control rounded-3" placeholder="Discount">
+                                            </td>                                              
+                                        </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
                         <div class="invoice-section">
                             <div class="section-title">
                                 Remarks
@@ -345,7 +387,7 @@
                         </div>
                     </div>
                 </div>
-                 <div class="d-flex justify-content-end gap-2 mt-4">
+                <div class="d-flex justify-content-end gap-2 mt-4">
                     <button type="button" class="btn btn-outline-secondary rounded-3">Cancel</button>
                     <button type="submit" class="btn rounded-3 text-white px-4" style="background:#eb5a25;">
                         Save
