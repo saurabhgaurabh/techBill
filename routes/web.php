@@ -13,6 +13,7 @@ use App\Livewire\Admin\HelpDesk;
 use App\Http\Controllers\api\admin\AuthController;
 use App\Livewire\Admin\CustomerVendorChat;
 use App\Livewire\Admin\UserChat;
+use App\Http\Controllers\Api\Admin\ItemController;
 
 
 // Route::get('/', function () {
@@ -32,12 +33,16 @@ Route::get('/dashboard', function () {
     return view('admin.dashboard');
 })->name('dashboard');
 
-// Route::resource('customers', CustomerController::class);
 Route::prefix('customers')->name('customers.')->group( function () {
     Route::get('/', [CustomerController::class, 'index'])->name('index');
     Route::get('/create', [CustomerController::class, 'create'])->name('create');
     Route::get('/customer-details/{id}', [CustomerController::class,'customerDetails'])
     ->name('customer.details');
+});
+
+Route::prefix('items')->name('items.')->group( function () {
+    Route::get('/', [ItemController::class, 'index'])->name('index');
+    Route::get('/create', [ItemController::class, 'create'])->name('create');
 });
 
 

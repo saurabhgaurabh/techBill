@@ -20,15 +20,9 @@ Route::prefix('customers')->name('customers.')->group( function () {
 });
 
 Route::prefix('items')->name('items.')->group(function () {
-    Route::get('/index', [ItemController::class, 'index'])->name('index');
-    Route::get('/create', [ItemController::class, 'create'])->name('create');
     Route::post('/store', [ItemController::class, 'store'])->name('store');
-    // Route::get('/{id}', [ItemController::class, 'show']);
-    // Route::put('/{id}', [ItemController::class, 'update']);
-    // Route::delete('/{id}', [ItemController::class, 'destroy']);
 });
  
-
 Route::prefix('sales')->name('sales.')->group(function () {
     Route::post('/store', [SalesController::class, 'store'])->name('store');
     //  Route::put('/update/{id}', [SalesController::class, 'update'])->name('update');
