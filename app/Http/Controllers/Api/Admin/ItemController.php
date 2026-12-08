@@ -18,7 +18,7 @@ class ItemController extends Controller
             'category' => 'nullable|string|max:50',
             'hsn_code' => 'nullable|string|max:10',
             'gst_percent' => 'required|numeric',
-            'new_mrp' => 'required|numeric',
+            'new_mrp' => 'required|numeric', 
             'old_mrp' => 'nullable|numeric',
             'purchase_price' => 'nullable|numeric',
             'sale_price' => 'nullable|numeric',

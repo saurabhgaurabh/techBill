@@ -24,6 +24,9 @@ class Item extends Model
         'sale_price',
         'max_stock',
         'min_stock',
+        'opening_stock_qty',
+        'opening_stock_rate',
+        'closing_stock_value',
         'opening_balance',
         'closing_balance',
         'status'
