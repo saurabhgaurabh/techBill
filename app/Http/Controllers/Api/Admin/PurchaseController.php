@@ -20,6 +20,10 @@ class PurchaseController extends Controller
         ]);
     }
 
+    public function index()
+    {
+        return ('admin.purchase.index');
+    }
     public function store(Request $request)
     {
         try{

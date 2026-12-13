@@ -14,6 +14,7 @@ use App\Http\Controllers\api\admin\AuthController;
 use App\Livewire\Admin\CustomerVendorChat;
 use App\Livewire\Admin\UserChat;
 use App\Http\Controllers\Api\Admin\ItemController;
+use App\Http\Controllers\Api\Admin\PurchaseController;
 
 
 // Route::get('/', function () {
@@ -54,6 +55,10 @@ Route::prefix('sales')->name('sales.')->group( function () {
     Route::get('/', [SalesController::class, 'index'])->name('index');
     Route::get('/create', [SalesController::class, 'create'])->name('create');
     // Route::get('/edit', [SalesController::class, 'edit'])->name('edit');
+});
+
+Route::prefix('purchase')->name('purchase.')->group( function () {
+    Route::get('/', [PurchaseController::class, 'index'])->name('index');
 });
 Route::livewire('/post/create', 'pages::post.create');
 Route::get('/admin/live-chat', function(){

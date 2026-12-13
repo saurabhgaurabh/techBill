@@ -38,16 +38,12 @@
                         <div class="row g-5">
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Item Name <span class="text-danger">*</span></label>
-                                <input type="text" name="item_name" class="form-control rounded-3 @error('item_name') is-invalid @enderror" placeholder="Enter item name">
-                                {{-- @error('item_name')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror --}}
+                                <input type="text" name="item_name" class="form-control rounded-3 @if($errors->has('item_name')) is-invalid @endif" placeholder="Enter item name" required>
+                               {{-- @error('item_name')<span class="text-danger">{{ $message }}</span>@enderror --}}
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Item Type</label>
-                                <input type="text" name="item_type" class="form-control rounded-3" placeholder="Product / Service">
+                                <input type="text" name="item_type" class="form-control rounded-3" placeholder="Product / Service" required>
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Category</label>
@@ -80,7 +76,7 @@
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">GST Percentage</label>
                                 <div class="input-group">
-                                    <input type="number" name="gst_percent" class="form-control rounded-start-3" placeholder="18">
+                                    <input type="number" name="gst_percent" class="form-control rounded-start-3" placeholder="18" required>
                                     <span class="input-group-text">%</span>
                                 </div>
                             </div>
@@ -118,7 +114,7 @@
                                 <label class="form-label fw-semibold"> New MRP</label>
                                 <div class="input-group">
                                     <span class="input-group-text">₹</span>
-                                    <input type="number" name="new_mrp" class="form-control" placeholder="0">
+                                    <input type="number" name="new_mrp" class="form-control" placeholder="0" required>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">

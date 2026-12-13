@@ -47,11 +47,12 @@ class ItemController extends Controller
         try {
             $data = $this->validation($request);
             $item = Item::create($data);    
-            return response()->json([
-                'success' => true,
-                'message' => 'Item Created Successfully',
-                'data' => $item
-            ], 201);
+            // return response()->json([
+            //     'success' => true,
+            //     'message' => 'Item Created Successfully',
+            //     'data' => $item
+            // ], 201);
+            return redirect()->route('items.index')->with('success', 'Item Created Successfully');
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,

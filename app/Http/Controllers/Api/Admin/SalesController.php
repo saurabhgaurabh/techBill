@@ -31,7 +31,7 @@ class SalesController extends Controller
             'gst_uin_no' => 'nullable|alphanumeric|min:2',
             'new_mrp' => 'nullable|numeric|min:1',
             'old_mrp' => 'nullable|numeric|min:1',
-            'qty' => 'nullable|numeric',
+            'qty' => 'nullable|numeric ?? null',
             'rate' => 'nullable|numeric',
             'gst_rate' => 'nullable|numeric',
             'amount' => 'nullable|numeric',
