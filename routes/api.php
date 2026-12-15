@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Admin\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Admin\VenderController;
 use App\Models\Customers;
 use App\Http\Controllers\Api\Admin\ItemController;
 use App\Models\Item;
@@ -11,6 +12,7 @@ use Illuminate\Session\Store;
 use App\Http\Controllers\Api\Admin\SalesController;
 use App\Http\Controllers\Api\Admin\PurchaseController;
 // use App\Http\Controllers\Api\Vendor\AuthController;
+
 
 
 Route::post('/auth/signup', [AuthController::class, 'store']);

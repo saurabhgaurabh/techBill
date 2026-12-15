@@ -37,8 +37,7 @@ Route::get('/dashboard', function () {
 Route::prefix('customers')->name('customers.')->group( function () {
     Route::get('/', [CustomerController::class, 'index'])->name('index');
     Route::get('/create', [CustomerController::class, 'create'])->name('create');
-    Route::get('/customer-details/{id}', [CustomerController::class,'customerDetails'])
-    ->name('customer.details');
+    Route::get('/customer-details/{id}', [CustomerController::class,'customerDetails'])->name('customer.details');
 });
 
 Route::prefix('items')->name('items.')->group( function () {
@@ -46,13 +45,11 @@ Route::prefix('items')->name('items.')->group( function () {
     Route::get('/create', [ItemController::class, 'create'])->name('create');
 });
 
-
-// Route::resource('venders', VenderController::class);
-// Route::resource('withoutgst', UnregisterVendorController::class );
 // Route::get('/venders/search', [VenderController::class, 'search'])->name('venders.search');
 Route::prefix('vendors')->name('vendors.')->group(function () {
         Route::get('/', [VenderController::class, 'index'])->name('index');
         Route::get('/create', [VenderController::class, 'create'])->name('create');
+        Route::get('/vendor-details/{id}', [VenderController::class,'vendorDetails'])->name('vendor.details');
     });
 
 Route::prefix('sales')->name('sales.')->group( function () {

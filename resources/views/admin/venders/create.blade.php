@@ -43,12 +43,12 @@
 <div class="page-body">    
     <div class="container-xl bg-white p-2 ">
         <div class="invoice-wrapper rounded-3 p-2">        
-           <form action="{{ route('venders.store') }}" method="POST">
+           <form action="{{ route('vendors.store') }}" method="POST">
                 @csrf
                 <div class="card p-2 mb-2" style="background: var(--cardbg)">
                     <div class="d-flex justify-content-between align-items-center mt-2 pb-1">                
                         <div class="d-flex align-items-center">
-                            <a href="{{ route('venders.index') }}"
+                            <a href="{{ route('vendors.index') }}"
                             class="btn btn-icon btn-ghost-secondary me-2"
                             aria-label="Back to Vendors"
                             title="Back to Vendors">
