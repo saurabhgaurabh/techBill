@@ -294,7 +294,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-cog">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />	<path d="M6 21v-2a4 4 0 0 1 4 -4h2.5" />	<path d="M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />	<path d="M19.001 15.5v1.5" />	<path d="M19.001 21v1.5" />	<path d="M22.032 17.25l-1.299 .75" />	<path d="M17.27 20l-1.3 .75" />	<path d="M15.97 17.25l1.3 .75" />	<path d="M20.733 20l1.3 .75" /></svg>
                               Customer/Clients
                             </a>
-                            <a href="{{ route('venders.index') }}"   class="dropdown-item {{ request()->routeIs('venders.*') ? 'active' : '' }}">
+                            <a href="{{ route('vendors.index') }}"   class="dropdown-item {{ request()->routeIs('vendors.*') ? 'active' : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-empathize">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M9.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" />	<path d="M12 21.368l5.095 -5.096a3.088 3.088 0 1 0 -4.367 -4.367l-.728 .727l-.728 -.727a3.088 3.088 0 1 0 -4.367 4.367l5.095 5.096" /></svg>
                                   Vender/Suppliers
                             </a>
@@ -352,13 +352,13 @@
                             Purchase
                           </a>
                           <div class="dropdown-menu">
+                             <a href="./sign-in-link.html" class="dropdown-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-box">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />	<path d="M12 12l8 -4.5" />	<path d="M12 12l0 9" />	<path d="M12 12l-8 -4.5" /></svg>
+                              Purchase Order
+                            </a>
                             <a href="{{route('purchase.index')}}" class="dropdown-item">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-invoice">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M14 3v4a1 1 0 0 0 1 1h4" />	<path d="M19 12v7a1.78 1.78 0 0 1 -3.1 1.4a1.65 1.65 0 0 0 -2.6 0a1.65 1.65 0 0 1 -2.6 0a1.65 1.65 0 0 0 -2.6 0a1.78 1.78 0 0 1 -3.1 -1.4v-14a2 2 0 0 1 2 -2h7l5 5v4.25" /></svg>
                               Purchase Bill
-                            </a>
-                            <a href="./sign-in-link.html" class="dropdown-item">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-box">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />	<path d="M12 12l8 -4.5" />	<path d="M12 12l0 9" />	<path d="M12 12l-8 -4.5" /></svg>
-                              Purchase Order
                             </a>
                             <a href="./sign-in-link.html" class="dropdown-item">
                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-s-turn-left">	<path stroke="none" d="M0 0h24v24H0z" fill="none" />	<path d="M19 7a2 2 0 1 1 0 -4a2 2 0 0 1 0 4" />	<path d="M17 5h-9.5a3.5 3.5 0 0 0 0 7h9a3.5 3.5 0 0 1 0 7h-13.5" />	<path d="M6 16l-3 3l3 3" /></svg>

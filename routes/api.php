@@ -18,6 +18,9 @@ Route::post('/auth/signup', [AuthController::class, 'store']);
 Route::prefix('customers')->name('customers.')->group( function () {
     Route::post('/store', [CustomerController::class, 'store'])->name('store');
 });
+Route::prefix('vendors')->name('vendors.')->group( function () {
+    Route::post('/store', [VenderController::class, 'store'])->name('store');
+});
 
 Route::prefix('items')->name('items.')->group(function () {
     Route::post('/store', [ItemController::class, 'store'])->name('store');

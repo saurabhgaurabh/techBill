@@ -47,10 +47,14 @@ Route::prefix('items')->name('items.')->group( function () {
 });
 
 
-Route::resource('venders', VenderController::class);
-Route::resource('withoutgst', UnregisterVendorController::class );
-Route::get('/venders/search', [VenderController::class, 'search'])->name('venders.search');
- 
+// Route::resource('venders', VenderController::class);
+// Route::resource('withoutgst', UnregisterVendorController::class );
+// Route::get('/venders/search', [VenderController::class, 'search'])->name('venders.search');
+Route::prefix('vendors')->name('vendors.')->group(function () {
+        Route::get('/', [VenderController::class, 'index'])->name('index');
+        Route::get('/create', [VenderController::class, 'create'])->name('create');
+    });
+
 Route::prefix('sales')->name('sales.')->group( function () {
     Route::get('/', [SalesController::class, 'index'])->name('index');
     Route::get('/create', [SalesController::class, 'create'])->name('create');
@@ -59,6 +63,7 @@ Route::prefix('sales')->name('sales.')->group( function () {
 
 Route::prefix('purchase')->name('purchase.')->group( function () {
     Route::get('/', [PurchaseController::class, 'index'])->name('index');
+    Route::get('/create', [PurchaseController::class, 'create'])->name('create');
 });
 Route::livewire('/post/create', 'pages::post.create');
 Route::get('/admin/live-chat', function(){

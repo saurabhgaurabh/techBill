@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\PurchaseModel;
+use App\Models\VendersModal;
 
 class PurchaseController extends Controller
 {
@@ -22,7 +23,12 @@ class PurchaseController extends Controller
 
     public function index()
     {
-        return ('admin.purchase.index');
+        return view('admin.purchase.index');
+    }
+    public function create()
+    {
+        $getVendors = vendersModal::orderby('name', 'asc')->get();
+        return view('admin.purchase.create', compact('getVendors'));
     }
     public function store(Request $request)
     {

@@ -173,7 +173,6 @@
                         </h4>
                         <button 
                             @click="addRow()"
-                            {{-- @click="addItem()" --}}
                             type="button"
                             class="btn btn-sm rounded-3 text-white"
                             style="background:#eb5a25;">
@@ -379,7 +378,7 @@
                                         <h5 class="mb-0 fw-bold"> Grand Total </h5>
                                         <h3 class="mb-0 fw-bold"
                                             style="color:#eb5a25;">
-                                            ₹ 0.00
+                                            ₹ <span x-text="calculateTotalAmount || '0.00'"></span>
                                         </h3>
                                     </div>
                                 </div>
@@ -426,6 +425,11 @@ function salesForm(){
                 let taxableAmount  = qty * rate;
                 let gstAmount = (taxableAmount * gstPercent) / 100;
                 item.amount = (taxableAmount + gstAmount).toFixed(2);
+            },
+            calculateTotalAmount() {
+                return this.items.reduce((total, item) => {
+                    return total + (parseFloat(item.amount) || 0);
+                }, 0).toFixed(2);
             },
         customerId:'',
         customer:null,
