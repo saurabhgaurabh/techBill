@@ -104,7 +104,7 @@
                 <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: var(--cardbg)">
                     <div class="card-header border-0 py-3">
                         <div class="d-flex align-items-center">
-<i class="bi bi-shield-check fs-3 text-warning me-2"></i>
+                            <i class="bi bi-shield-check fs-3 text-warning me-2"></i>
                         <div>
                                 <h4 class="mb-0 fw-bold">GST Information</h4>
                             </div>

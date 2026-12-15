@@ -98,4 +98,9 @@ class VenderController extends Controller
             'message' => 'Vendor deleted successfully.'
         ]);
     }
+    public function vendorDetails($id)
+    {
+        $vendor = VendersModal::findOrFail($id);
+        return response()->json($vendor);
+    }
 }

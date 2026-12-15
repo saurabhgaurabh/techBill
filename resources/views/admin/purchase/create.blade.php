@@ -4,12 +4,12 @@
 <div class="page-body" x-data="salesForm()">    
     <div class="container-xl bg-white p-2 ">
         <div class="invoice-wrapper rounded-3 p-2">        
-           <form action="{{ route('sales.store') }}" method="POST">
+           <form action="{{ route('purchase.store') }}" method="POST">
                 @csrf
                 <div class="card p-2 mb-2" style="background: var(--cardbg)">
                     <div class="d-flex justify-content-between align-items-center mt-2 pb-1">                
                         <div class="d-flex align-items-center">
-                            <a href="{{ route('sales.index') }}"
+                            <a href="{{ route('purchase.index') }}"
                             class="btn btn-icon btn-ghost-secondary me-2"
                             aria-label="Back to Vendors"
                             title="Back to Vendors">
@@ -133,15 +133,15 @@
                                 <label class="form-label fw-semibold">
                                     Invoice No
                                 </label>
-                                <input type="text" name="invoice_no" class="form-control rounded-3" placeholder="INV-000001">
+                                <input type="text" name="bill_no" class="form-control rounded-3" placeholder="INV-000001">
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
-                                <label class="form-label fw-semibold">Invoice Date</label>
-                                <input type="date" name="invoice_date" class="form-control rounded-3">
+                                <label class="form-label fw-semibold">Purchase Date</label>
+                                <input type="date" name="purchase_date" class="form-control rounded-3" required>
                             </div>
                             <div class="col-sm-3 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold">Due Date</label>
-                                <input type="date" name="due_date" class="form-control rounded-3">
+                                <input type="date" name="due_date" class="form-control rounded-3" required>
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-3 col-xl-3">
                                 <label class="form-label fw-semibold"> Payment Status</label>
@@ -438,9 +438,7 @@ function salesForm(){
                 this.vendor = null;
                 return;
             }
-            let response = await fetch(
-                `/vendors/vendor-details/${this.vendorId}`
-            );
+            let response = await fetch(`/vendors/vendor-details/${this.vendorId}`);
             this.vendor = await response.json();
             console.log(this.vendor);
             // let data = await response.text();

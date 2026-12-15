@@ -73,57 +73,49 @@
                         <thead class="table-light">
                             <tr class="table-primary">
                                 <th class="text-dark">ID</th>
-                                <th class="text-dark">Invoice No</th>
-                                <th class="text-dark">Series Type</th>
-                                <th class="text-dark">Customer ID</th>
-                                <th class="text-dark">Invoice Date</th>                                
-                                <th class="text-dark">Payment Mode</th>
-                                <th class="text-dark">Payment Status</th>
-                                <th class="text-dark">Qty</th>
+                                <th class="text-dark">Bill No</th>
+                                <th class="text-dark">Purchase Date</th>
                                 <th class="text-dark">Subtotal</th>
+                                <th class="text-dark">Tax Amount</th>
                                 <th class="text-dark">Grand Total</th>
-                                <th class="text-dark">Discount</th>
+                                <th class="text-dark">Payment Status</th>
                                 <th class="text-dark">Remarks</th>
                                 <th class="text-dark">Actions</th>
                             </tr>
                         </thead>
-                        {{-- <tbody>
-                            @foreach($salesdata as $item)
+                        <tbody>
+                            @foreach($getpurchases as $item)
                             <tr>
-                                <td class="text-secondary">{{$item->sale_id}}.</td>
-                                <td><a href="#" class="text-primary">{{$item->invoice_no}}</a></td>
-                                <td class="text-secondary">{{$item->series_type}}</td>
-                                <td class="text-secondary"> {{ $item->customer->name ?? '-' }}</td>
-                                <td class="text-secondary">{{$item->invoice_date}}</td>
-                                <td class="text-cyan">{{$item->payment_mode}}</td>
-                                <td class="text-secondary">
-                                    @if($item->payment_status == 'Pending')
-                                    <span class="text-warning">Pending</span>
-                                    @elseif($item->payment_status == 'Partial')
-                                    <span class="text-primary">Partial</span>
-                                    @elseif($item->payment_status == 'Paid') 
-                                    <span class="text-success">Paid</span>
-                                    @else
-                                      <span class="text-secondary">Unknown</span>
-                                    @endif
-                                <td class="text-secondary">{{$item->qty}}</td>
+                                <td class="text-secondary">{{$item->purchase_id}}.</td>
+                                <td class="text-primary">{{$item->bill_no}}</td>
+                                <td class="text-secondary">{{$item->purchase_date}}</td>
                                 <td class="text-secondary">{{$item->subtotal}}</td>
-                                <td class="text-secondary">{{$item->discount_amount}}</td>
+                                <td class="text-secondary">{{$item->tax_amount}}</td>
                                 <td class="text-secondary">{{$item->grand_total}}</td>
+                                <td class="text-secondary">
+                                    @if($item->payment_status == 'PAID')
+                                        <span class="badge bg-success">{{$item->payment_status}}</span>
+                                    @elseif($item->payment_status == 'UNPAID')
+                                        <span class="badge bg-danger">{{$item->payment_status}}</span>
+                                    @elseif($item->payment_status == 'PARTIAL')
+                                        <span class="badge bg-warning">{{$item->payment_status}}</span>
+                                    @else
+                                        <span class="badge bg-secondary">{{$item->payment_status}}</span>
+                                    @endif
+                                </td>
                                 <td class="text-secondary">{{$item->remarks}}</td>
                                 <td><a href="#" class="text-primary">Edit</a></td>
                             </tr>
                             @endforeach
-                        </tbody> --}}
+                        </tbody>
                     </table>
                 </div>
                 <div class="card-footer text-muted small">
-                      {{-- {{ $salesdata->links() }} --}}
+                      {{-- {{ $getpurchases->links() }} --}}
                 </div>
             </div>
         </div>
-    </div>
-      
+    </div> 
 </div>
 
 
